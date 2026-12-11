@@ -1,0 +1,74 @@
+import { Fragment } from 'react'
+import { Link } from '@tanstack/react-router'
+import { LuBookOpen, LuBriefcase, LuCalendarDays, LuCodeXml } from 'react-icons/lu'
+import type { IconType } from 'react-icons'
+import { hero } from '../../../data/home'
+import { BackgroundCubesGrid } from '../../ui/background-cubes-grid'
+import { Chip } from '../../ui/chip'
+
+const chipIcons: Record<(typeof hero.chips)[number]['icon'], IconType> = {
+  calendar: LuCalendarDays,
+  book: LuBookOpen,
+  code: LuCodeXml,
+  briefcase: LuBriefcase,
+}
+
+export function Hero() {
+  return (
+    <section className="relative overflow-clip bg-night">
+      <BackgroundCubesGrid
+        topColor="#111827"
+        leftColor="#0b3548"
+        rightColor="#040d21"
+        glowColor="#2fc5e0"
+        glow={0.35}
+      />
+      <div className="pointer-events-none absolute left-1/2 top-[522px] h-[1182px] w-[1900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#2fc5e0_0%,rgba(66,163,255,0.52)_50%,rgba(15,43,179,0)_100%)]" />
+      <div className="relative mx-auto flex w-full max-w-[1142px] flex-col items-center px-6 pb-32 pt-16 text-center md:pt-28">
+        <p className="inline-flex rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-white/80">
+          {hero.badge}
+        </p>
+        <h1 className="mt-7 max-w-[1000px] font-display text-[34px] font-semibold leading-[1.42] tracking-[-0.03em] text-white md:text-[48px] xl:text-[60px]">
+          {hero.headlineStart}{' '}
+          {hero.chips.map((chip, index) => {
+            const Icon = chipIcons[chip.icon]
+            const isLast = index === hero.chips.length - 1
+            return (
+              <Fragment key={chip.label}>
+                <span className="whitespace-nowrap">
+                  {isLast ? `${hero.headlineConjunction} ` : null}
+                  <Chip
+                    icon={<Icon className="size-[0.5em]" aria-hidden />}
+                    label={chip.label}
+                    iconBg={chip.bg}
+                    iconColor={chip.fg}
+                  />
+                  {index < hero.chips.length - 2 ? ',' : null}
+                </span>
+                {isLast ? null : ' '}
+              </Fragment>
+            )
+          })}
+          {` ${hero.headlineEnd}`}
+        </h1>
+        <p className="mt-6 max-w-[600px] text-balance text-lg leading-relaxed text-white/80 md:text-xl">
+          {hero.subtitle}
+        </p>
+        <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <a
+            href={hero.ctaHref}
+            className="inline-flex h-[52px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-[#0b1220] transition-colors hover:bg-aqua-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+          >
+            {hero.ctaLabel}
+          </a>
+          <Link
+            to={hero.secondaryCtaHref}
+            className="inline-flex h-[52px] items-center justify-center rounded-full border border-white/30 px-7 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+          >
+            {hero.secondaryCtaLabel}
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}

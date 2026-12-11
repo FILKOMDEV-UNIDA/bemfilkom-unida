@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eff8fa;
+  --color-brand-100: #d7edf2;
+  --color-brand-200: #add9e4;
+  --color-brand-300: #6dbdd1;
+  --color-brand-400: #289cb7;
+  --color-brand-500: #1284a1;
+  --color-brand-600: #0a6a87;
+  --color-brand-700: #044f6a;
+  --color-brand-800: #033e55;
+  --color-brand-900: #022d3e;
+
+  --color-gold-50: #fff8f1;
+  --color-gold-100: #feebd8;
+  --color-gold-200: #fcd4aa;
+  --color-gold-300: #f9b877;
+  --color-gold-400: #f69a4c;
+  --color-gold-500: #cd7430;
+  --color-gold-600: #a8541f;
+  --color-gold-700: #7d3d16;
+
+  --color-night: #111827;
+  --color-midnight: #040d21;
+  --color-deep: #0b3548;
+  --color-ocean: #11526d;
+  --color-aqua: #2fc5e0;
+  --color-aqua-deep: #139cb8;
+  --color-aqua-soft: #e0f7fb;
+  --color-silver: #b2b2b2;
+  --color-fog: #f4f6f8;
+  --color-haze: #f2f2f2;
+
+  --color-ink: #122e3b;
+  --color-muted: #5a6b72;
+  --color-paper: #fafbfa;
+  --color-surface: #ebedec;
+  --color-line: #d5dcdc;
+
+  --color-success: #157f4b;
+  --color-warning: #a8541f;
+  --color-error: #c0392b;
+  --color-info: #044f6a;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Clash Display", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --text-h1: clamp(2.25rem, 7.5vw, 3rem);
+  --text-h1--line-height: 1.2;
+  --text-h2: 1.875rem;
+  --text-h2--line-height: 1.27;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.33;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.43;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+
+  --radius-card: 0.75rem;
+  --radius-panel: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(4 79 106 / 0.06), 0 4px 12px rgb(4 79 106 / 0.05);
+  --shadow-raised: 0 8px 24px rgb(4 79 106 / 0.12);
+
+  --animate-marquee: marquee 30s linear infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-25%);
+    }
+  }
+}
