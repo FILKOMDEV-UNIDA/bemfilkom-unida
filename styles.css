@@ -73,4 +73,15 @@
       transform: translateX(-25%);
     }
   }
+
+  --animate-program-scroll: program-scroll 22s ease-in-out infinite;
+
+  @keyframes program-scroll {
+    0%, 16% { transform: translateX(0); }
+    20%, 36% { transform: translateX(calc(var(--step) * -1)); }
+    40%, 56% { transform: translateX(calc(var(--step) * -2)); }
+    60%, 76% { transform: translateX(calc(var(--step) * -3)); }
+    80%, 96% { transform: translateX(calc(var(--step) * -4)); }
+    100% { transform: translateX(calc(var(--step) * -5)); }
+  }
 }

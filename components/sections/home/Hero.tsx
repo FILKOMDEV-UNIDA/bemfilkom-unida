@@ -24,7 +24,7 @@ export function Hero() {
         glow={0.35}
       />
       <div className="pointer-events-none absolute left-1/2 top-[522px] h-[1182px] w-[1900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#2fc5e0_0%,rgba(66,163,255,0.52)_50%,rgba(15,43,179,0)_100%)]" />
-      <div className="relative mx-auto flex w-full max-w-[1142px] flex-col items-center px-6 pb-32 pt-16 text-center md:pt-28">
+      <div className="relative mx-auto flex w-full max-w-[1142px] flex-col items-center px-6 pb-40 pt-16 text-center md:pt-28">
         <p className="inline-flex rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-white/80">
           {hero.badge}
         </p>

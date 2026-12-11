@@ -53,6 +53,7 @@ export const about = {
   intro:
     'A space where innovation meets collaboration, empowering students to create ideas, drive change, and make a meaningful impact.',
   photo: '/images/home/hero-photo.webp',
+  caption: 'Kabinet Ekakarsa',
 }
 
 export const stats: HomeStat[] = [
@@ -127,6 +128,16 @@ export const programs = {
       description: 'Program pengembangan akademik dan keprofesian mahasiswa FILKOM.',
     },
     { image: '/images/home/program-3.webp' },
+    {
+      image: '/images/home/news-1.webp',
+      title: 'Beasiswa',
+      description: 'Dukungan biaya untuk wujudkan impian pendidikanmu.',
+    },
+    {
+      image: '/images/home/news-3.webp',
+      title: 'Mentoring Karier',
+      description: 'Temukan arah karier bersama mentor berpengalaman.',
+    },
   ] satisfies HomeProgram[],
 }
 

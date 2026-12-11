@@ -3,7 +3,7 @@ import { focusAreas } from '../../../data/home'
 export function InfoStrip() {
   return (
     <section className="bg-midnight">
-      <div className="mx-auto w-full max-w-7xl overflow-hidden px-4">
+      <div className="mx-auto w-full max-w-7xl overflow-hidden px-4 [mask-image:linear-gradient(to_right,transparent_0,black_15%,black_85%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0,black_15%,black_85%,transparent_100%)]">
         <div className="flex w-max animate-marquee py-[33px] motion-reduce:animate-none hover:[animation-play-state:paused]">
           {[0, 1, 2, 3].map((copy) => (
             <div key={copy} aria-hidden={copy > 0 || undefined} className="flex">

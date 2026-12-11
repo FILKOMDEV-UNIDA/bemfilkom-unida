@@ -40,11 +40,28 @@ export function About() {
             ))}
           </div>
         </div>
-        <img
-          src={about.photo}
-          alt="Mahasiswa BEM FILKOM UNIDA"
-          className="h-[420px] w-full rounded-[30px] object-cover xl:h-[572px] xl:w-[560px]"
-        />
+        <div className="relative w-full shrink-0 overflow-hidden rounded-[30px] xl:w-[560px]">
+          <img
+            src={about.photo}
+            alt="Mahasiswa BEM FILKOM UNIDA"
+            className="h-[420px] w-full object-cover xl:h-[572px]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[linear-gradient(180deg,rgba(41,94,217,0)_0%,rgba(15,43,179,0.2)_58.391%,#040d21_81.741%)]"
+          />
+          <div className="absolute bottom-6 left-6 flex items-center gap-3 md:bottom-9 md:left-[54px] md:gap-5">
+            <p className="font-display text-[26px] font-semibold leading-[1.1] tracking-[0.72px] text-white md:text-[36px]">
+              {about.caption}
+            </p>
+            <img
+              src="/images/home/caption-arrow.svg"
+              alt=""
+              aria-hidden
+              className="size-5 md:size-[27px]"
+            />
+          </div>
+        </div>
       </div>
     </section>
   )

@@ -12,7 +12,7 @@ export function VisionMission() {
         </p>
       </div>
       <div className="mt-14 flex flex-col gap-10 xl:mt-[120px] xl:flex-row xl:gap-[161px]">
-        <div className="relative shrink-0 overflow-clip rounded-[32px] bg-midnight xl:h-[370px] xl:w-[511px]">
+        <div className="relative shrink-0 overflow-clip rounded-[32px] bg-midnight xl:sticky xl:top-24 xl:h-[370px] xl:w-[511px] xl:self-start">
           <img
             src="/images/home/vision-wave.svg"
             alt=""

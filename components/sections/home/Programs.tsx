@@ -16,20 +16,22 @@ export function Programs() {
                 {programs.intro}
               </p>
             </div>
-            <div className="flex gap-8 overflow-x-auto pb-2 [scrollbar-width:none] xl:w-[1444px] xl:overflow-visible xl:pb-0">
-              {programs.items.map((program) => (
-                <div
-                  key={program.image}
-                  className="relative h-[420px] w-[300px] shrink-0 overflow-clip rounded-[18px] md:h-[588px] md:w-[460px]"
-                >
+            <div className="overflow-hidden">
+              <div className="flex w-max animate-program-scroll gap-8 hover:[animation-play-state:paused] motion-reduce:animate-none [--step:332px] md:[--step:492px]">
+                {[...programs.items, ...programs.items].map((program, index) => (
+                  <div
+                    key={index}
+                    aria-hidden={index >= programs.items.length || undefined}
+                    className="group relative h-[420px] w-[300px] shrink-0 overflow-clip rounded-[18px] md:h-[588px] md:w-[460px]"
+                  >
                   <img
                     src={program.image}
                     alt={program.title ?? 'Program BEM FILKOM'}
                     className="size-full object-cover"
                   />
                   {program.title && (
-                    <div className="absolute inset-x-0 bottom-0 flex h-[300px] flex-col justify-end bg-gradient-to-b from-[rgba(41,94,217,0)] to-midnight to-[51.6%] px-[27px] py-[42px] md:h-[401px]">
-                      <div className="flex flex-col gap-5">
+                    <div className="absolute inset-x-0 bottom-0 flex h-[300px] flex-col justify-end bg-gradient-to-b from-[rgba(41,94,217,0)] to-midnight to-[51.6%] px-[27px] py-[42px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:h-[401px]">
+                      <div className="flex translate-y-3 flex-col gap-5 transition-transform duration-300 group-hover:translate-y-0">
                         <p className="flex items-center gap-3 font-display text-[32px] font-semibold md:text-[40px]">
                           {program.title}
                           <span aria-hidden className="text-[24px] font-normal md:text-[30px]">
@@ -44,6 +46,7 @@ export function Programs() {
                   )}
                 </div>
               ))}
+              </div>
             </div>
           </div>
         </div>
