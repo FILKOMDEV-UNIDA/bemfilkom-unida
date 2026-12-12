@@ -12,7 +12,7 @@ const config = defineConfig({
   plugins: [
     devtools(),
     nitro({
-      preset: 'cloudflare_module',
+      preset: 'vercel',
       rollupConfig: { external: [/^@sentry\//] },
     }),
     tailwindcss(),

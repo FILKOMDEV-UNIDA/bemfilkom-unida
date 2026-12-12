@@ -22,6 +22,8 @@ export function Hero() {
         rightColor="#040d21"
         glowColor="#2fc5e0"
         glow={0.35}
+        gap={0.06}
+        idleDelay={0.5}
       />
       <div className="pointer-events-none absolute left-1/2 top-[522px] h-[1182px] w-[1900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#2fc5e0_0%,rgba(66,163,255,0.52)_50%,rgba(15,43,179,0)_100%)]" />
       <div className="relative mx-auto flex w-full max-w-[1142px] flex-col items-center px-6 pb-40 pt-16 text-center md:pt-28">
