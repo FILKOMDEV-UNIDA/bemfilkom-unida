@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { DivisionCards } from '../components/sections/about/DivisionCards'
-import { Intro } from '../components/sections/about/Intro'
+import { Hero } from '../components/sections/about/Hero'
+import { Structure } from '../components/sections/about/Structure'
 
 export const Route = createFileRoute('/about')({
   component: About,
@@ -9,8 +9,8 @@ export const Route = createFileRoute('/about')({
 function About() {
   return (
     <>
-      <Intro />
-      <DivisionCards />
+      <Hero />
+      <Structure />
     </>
   )
 }
