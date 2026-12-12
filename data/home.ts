@@ -141,22 +141,20 @@ export const programs = {
   ] satisfies HomeProgram[],
 }
 
-export const event = {
-  month: 'Maret 2026',
-  badge: 'Program Hari ini',
-  title: 'Academica',
-  department: 'Human Resource Department',
-  teamLabel: 'Anggota tim',
-  team: ['/images/home/avatar-1.webp', '/images/home/avatar-2.webp'],
-  extraMembers: '2+',
-  meta: [
-    { icon: '/images/home/tl-date.svg', text: 'Sabtu, 7 Maret' },
-    { icon: '/images/home/tl-time.svg', text: '19.30 - 22.00 WIB' },
-    { icon: '/images/home/tl-place.svg', text: 'Zoom Meeting' },
-    { icon: '/images/home/tl-desc.svg', text: 'Pengenalan program kerja Akademika' },
-  ],
-  linkLabel: 'lihat selengkapnya',
+export type HomeEvent = {
+  date: string
+  image?: string
+  badge: string
+  title: string
+  department: string
+  teamLabel: string
+  team: string[]
+  extraMembers: string
+  meta: Array<{ icon: string; text: string }>
+  linkLabel: string
 }
+
+export const events: HomeEvent[] = []
 
 export const news: HomeNews[] = [
   {
