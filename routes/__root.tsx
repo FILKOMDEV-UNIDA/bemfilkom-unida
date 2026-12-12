@@ -2,12 +2,14 @@ import {
   HeadContent,
   Scripts,
   createRootRoute,
+  useMatch,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 
 import { Footer } from '../components/layout/Footer'
 import { NavbarHeader } from '../components/layout/NavbarHeader'
+import { AboutFooter } from '../components/sections/about/AboutFooter'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -67,6 +69,8 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const aboutMatch = useMatch({ from: '/about', shouldThrow: false })
+
   return (
     <html lang="id">
       <head>
@@ -75,7 +79,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="flex min-h-screen flex-col bg-night text-white">
         <NavbarHeader />
         <main className="flex-1">{children}</main>
-        <Footer />
+        {aboutMatch ? <AboutFooter /> : <Footer />}
         <TanStackDevtools
           config={{
             position: 'bottom-right',

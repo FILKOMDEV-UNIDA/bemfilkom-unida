@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { Fragment, useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { BPH, DIVISIONS, type Division, type Member } from '../../../data/about'
 import {
@@ -11,7 +11,8 @@ import {
 
 const wrapClass = 'mx-auto w-[min(1320px,100%-3rem)]'
 const trackClass =
-  'pl-[max(1.5rem,calc((100vw-1320px)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+  'px-[max(1.5rem,calc((100%-1320px)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+const trimText = '[text-box:trim-both_cap_alphabetic]'
 
 function SectionTitle({
   id,
@@ -25,10 +26,11 @@ function SectionTitle({
   return (
     <h2
       id={`${id}-title`}
-      className="font-display text-[42px] leading-[1.1] font-semibold tracking-[0.02em] text-white sm:text-6xl lg:text-[80px]"
+      className={`${trimText} font-display text-[clamp(2rem,10vw,2.625rem)] leading-[1.1] font-semibold tracking-[0.02em] text-white sm:text-6xl xl:text-[80px]`}
     >
-      {lines.map((line) => (
-        <span key={line} className="block">
+      {lines.map((line, index) => (
+        <Fragment key={line}>
+          {index > 0 && <br />}
           {accentInitials ? (
             <>
               <span className="text-ocean">{line.charAt(0)}</span>
@@ -37,7 +39,7 @@ function SectionTitle({
           ) : (
             line
           )}
-        </span>
+        </Fragment>
       ))}
     </h2>
   )
@@ -45,7 +47,7 @@ function SectionTitle({
 
 function Description({ text }: { text: string }) {
   return (
-    <p className="text-[17px] leading-[1.2] tracking-[0.02em] text-silver lg:text-[20px]">{text}</p>
+    <p className={`${trimText} text-[17px] leading-[1.2] tracking-[0.02em] text-silver xl:text-[20px]`}>{text}</p>
   )
 }
 
@@ -54,7 +56,7 @@ function ProkerLink({ label }: { label: string }) {
     <Link
       to="/events"
       aria-label={`Lihat proker ${label}`}
-      className="group inline-flex items-center gap-2.5 rounded-[32px] border-2 border-[#1a7a9e] px-7 py-[18px] text-[17px] leading-[1.1] font-medium text-[#1a7a9e] transition-colors hover:bg-[#1a7a9e]/10 lg:text-[20px]"
+      className="group inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-[32px] border-2 border-[#1a7a9e] px-5 text-[17px] leading-[1.1] font-medium tracking-[0.02em] whitespace-nowrap text-[#1a7a9e] transition-colors hover:bg-[#1a7a9e]/10 xl:h-[57px] xl:w-[282px] xl:justify-center xl:text-[20px]"
     >
       lihat proker mereka
       <ArrowRightIcon className="h-[17px] w-5 transition-transform group-hover:translate-x-1" />
@@ -62,10 +64,14 @@ function ProkerLink({ label }: { label: string }) {
   )
 }
 
-function MemberCard({ member, className = '' }: { member: Member; className?: string }) {
+function MemberCard({ member, className }: { member: Member; className: string }) {
+  const [highlighted, setHighlighted] = useState(false)
+
   return (
-    <article className={`overflow-hidden rounded-[32px] bg-midnight pb-[26px] ${className}`}>
-      <div data-speed="0.1" className="relative aspect-[424/354] overflow-hidden rounded-[32px]">
+    <article
+      className={`relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_55%_26%_at_46.7%_101.5%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)] before:opacity-0 motion-safe:before:transition-opacity hover:before:opacity-100 ${highlighted ? 'before:opacity-100' : ''} ${className}`}
+    >
+      <div className="aspect-[424/354] overflow-hidden rounded-[32px]">
         <img
           src={member.image}
           alt={`Foto ${member.name}`}
@@ -73,15 +79,15 @@ function MemberCard({ member, className = '' }: { member: Member; className?: st
           height="708"
           loading="lazy"
           decoding="async"
-          className="absolute inset-x-0 -top-[6%] h-[112%] w-full object-cover"
+          className="h-full w-full object-cover"
         />
       </div>
-      <div className="px-[30px] pt-[26px]">
-        <h3 className="font-display text-[32px] leading-[0.98] font-semibold text-white lg:text-[46px]">
+      <div className="px-6 pt-[26px] xl:px-[30px]">
+        <h3 className={`${trimText} font-display text-[32px] leading-[0.9817] font-semibold text-white xl:text-[46px]`}>
           {member.name}
         </h3>
-        <p className="mt-3 text-sm text-silver">{member.role}</p>
-        <div aria-hidden="true" className="mt-6 flex items-center justify-between text-fog">
+        <p className={`${trimText} mt-3 text-sm leading-[0.9817] text-silver`}>{member.role}</p>
+        <div aria-hidden="true" className="mt-6 flex items-start justify-between text-fog">
           <span className="flex items-center gap-5">
             <LinkedInIcon className="size-6" />
             <GitHubIcon className="size-6" />
@@ -89,6 +95,20 @@ function MemberCard({ member, className = '' }: { member: Member; className?: st
           <ArrowUpRightIcon className="size-5" />
         </div>
       </div>
+      <button
+        type="button"
+        aria-label={`Sorot kartu ${member.name}`}
+        aria-pressed={highlighted}
+        onClick={(event) => {
+          const input = event.nativeEvent
+          if (event.detail === 0 || (input instanceof PointerEvent && input.pointerType !== 'mouse')) {
+            event.currentTarget.focus({ preventScroll: true })
+            setHighlighted((current) => !current)
+          }
+        }}
+        onBlur={() => setHighlighted(false)}
+        className="absolute inset-0 cursor-pointer rounded-[inherit] focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-inset"
+      />
     </article>
   )
 }
@@ -98,21 +118,21 @@ function BphSection({ division }: { division: Division }) {
     <section
       id={division.id}
       aria-labelledby={`${division.id}-title`}
-      className={`${wrapClass} mt-[120px] scroll-mt-32 lg:mt-[200px]`}
+      className={`${wrapClass} mt-[120px] scroll-mt-32 xl:mt-[200px]`}
     >
-      <div className="grid items-center gap-12 lg:grid-cols-[424px_1fr] lg:gap-6">
+      <div className="grid gap-12 xl:grid-cols-3 xl:gap-6">
         <div>
           <SectionTitle id={division.id} lines={division.titleLines} accentInitials />
           <div className="mt-10 max-w-[424px]">
             <Description text={division.description} />
           </div>
-          <div className="mt-[30px] lg:mt-[60px]">
+          <div className="mt-[30px] xl:mt-[60px]">
             <ProkerLink label="Badan Pengurus Harian" />
           </div>
         </div>
-        <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2">
+        <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
           {division.members.map((member) => (
-            <MemberCard key={member.name} member={member} className="w-full pb-[30px]" />
+            <MemberCard key={member.name} member={member} className="pb-[30px]" />
           ))}
         </div>
       </div>
@@ -126,24 +146,29 @@ function DivisionSection({ division }: { division: Division }) {
 
   const scrollByCard = (direction: 1 | -1) => {
     const track = trackRef.current
-    const first = track?.firstElementChild as HTMLElement | undefined
-    const step = first ? first.offsetWidth + 24 : 448
-    track?.scrollBy({ left: direction * step, behavior: 'smooth' })
+    const first = track?.firstElementChild
+    if (!track || !first) return
+
+    const step = first.getBoundingClientRect().width + 24
+    track.scrollBy({
+      left: direction * step,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
   }
 
   return (
     <section
       id={division.id}
       aria-labelledby={`${division.id}-title`}
-      className="mt-[120px] scroll-mt-32 lg:mt-[200px]"
+      className="mt-[120px] scroll-mt-32 xl:mt-[186px] xl:[#bph+&]:mt-[182px]"
     >
-      <div className={`${wrapClass} flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between`}>
+      <div className={`${wrapClass} grid gap-8 xl:min-h-[183px] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-6 min-[1368px]:grid-cols-[minmax(0,1fr)_616px]`}>
         <SectionTitle id={division.id} lines={division.titleLines} />
-        <div className="w-full max-w-[616px] shrink-0">
+        <div className="w-full max-w-[616px]">
           <Description text={division.description} />
-          <div className="mt-10 flex items-center justify-between lg:mt-[60px]">
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 xl:mt-[60px]">
             <ProkerLink label={title} />
-            <div className="flex items-center gap-[18px]">
+            <div className="ml-auto flex items-center gap-3 xl:gap-[18px]">
               <button
                 type="button"
                 aria-label={`Geser anggota ${title} ke kiri`}
@@ -170,13 +195,13 @@ function DivisionSection({ division }: { division: Division }) {
         tabIndex={0}
         role="region"
         aria-label={`Daftar anggota ${title}`}
-        className={`${trackClass} mt-[60px] flex snap-x snap-mandatory gap-6 overflow-x-auto [scroll-padding-left:max(1.5rem,calc((100vw-1320px)/2))] lg:mt-[100px]`}
+        className={`${trackClass} mt-[60px] flex snap-x snap-mandatory gap-6 overflow-x-auto [scroll-padding-inline:max(1.5rem,calc((100%-1320px)/2))] xl:mt-[100px]`}
       >
         {division.members.map((member) => (
           <MemberCard
             key={member.name}
             member={member}
-            className="w-[300px] shrink-0 snap-start sm:w-[360px] lg:w-[424px]"
+            className="w-[min(300px,100%)] shrink-0 snap-start pb-[26px] sm:w-[360px] xl:w-[424px]"
           />
         ))}
       </div>
@@ -185,59 +210,13 @@ function DivisionSection({ division }: { division: Division }) {
 }
 
 export function Structure() {
-  const rootRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    if (
-      params.get('reducedMotion') === '1' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return
-    }
-    const layers = Array.from(
-      rootRef.current?.querySelectorAll<HTMLElement>('[data-speed]') ?? [],
-    )
-    let frame = 0
-
-    const update = () => {
-      frame = 0
-      const viewportHeight = window.innerHeight
-      for (const layer of layers) {
-        const rect = layer.getBoundingClientRect()
-        if (rect.bottom < 0 || rect.top > viewportHeight) continue
-        const image = layer.firstElementChild as HTMLElement | null
-        if (!image) continue
-        const progress = Math.min(
-          1,
-          Math.max(-1, (viewportHeight / 2 - (rect.top + rect.height / 2)) / viewportHeight),
-        )
-        const shift = progress * Number(layer.dataset.speed ?? 0) * rect.height * 0.15
-        image.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`
-      }
-    }
-
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(update)
-    }
-
-    update()
-    window.addEventListener('scroll', requestUpdate, { passive: true })
-    window.addEventListener('resize', requestUpdate)
-    return () => {
-      window.cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', requestUpdate)
-      window.removeEventListener('resize', requestUpdate)
-    }
-  }, [])
-
   return (
-    <div ref={rootRef}>
+    <>
       <BphSection division={BPH} />
 
       {DIVISIONS.map((division) => (
         <DivisionSection key={division.id} division={division} />
       ))}
-    </div>
+    </>
   )
 }
