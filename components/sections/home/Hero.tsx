@@ -59,7 +59,7 @@ export function Hero() {
         <div className="mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <a
             href={hero.ctaHref}
-            className="inline-flex h-[52px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-[#0b1220] transition-colors hover:bg-aqua-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-night"
+            className="inline-flex h-[52px] items-center justify-center rounded-full bg-[#1A7A9E] px-7 text-base font-semibold text-[#FFF] transition-colors hover:bg-[#0B3548] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-night"
           >
             {hero.ctaLabel}
           </a>
