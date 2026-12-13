@@ -28,7 +28,7 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
                 src="/images/home/social-icons.svg"
                 alt=""
                 aria-hidden
-                className="h-6 w-[153px]"
+                className="h-6 w-[153px] invert dark:invert-0"
               />
             </div>
           </div>

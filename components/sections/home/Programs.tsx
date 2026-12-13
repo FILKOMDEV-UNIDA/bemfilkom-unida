@@ -62,13 +62,13 @@ export function Programs() {
                     {program.title && (
                       <div className="absolute inset-0 flex flex-col justify-end bg-[linear-gradient(180deg,rgba(4,13,33,0)_25%,rgba(8,20,55,0.55)_55%,rgba(6,16,44,0.88)_75%,rgba(4,13,33,0.96)_100%)] px-[27px] py-[42px] transition-opacity duration-700 xl:opacity-0 xl:group-hover:opacity-100">
                         <div className="flex flex-col gap-5 transition-transform duration-700 ease-out xl:translate-y-6 xl:group-hover:translate-y-0">
-                          <p className="flex items-center gap-3 font-display text-[32px] font-semibold md:text-[40px]">
+                          <p className="flex items-center gap-3 font-display text-[32px] font-semibold text-[#ffffff] md:text-[40px]">
                             {program.title}
                             <span aria-hidden className="text-[24px] font-normal md:text-[30px]">
                               ↗
                             </span>
                           </p>
-                          <p className="text-[15px] leading-[1.3] text-white/70">
+                          <p className="text-[15px] leading-[1.3] text-[rgba(255,255,255,0.7)]">
                             {program.description}
                           </p>
                         </div>

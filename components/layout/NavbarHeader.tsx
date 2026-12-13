@@ -12,6 +12,7 @@ import {
   MobileNavMenu,
   MobileNavToggle,
 } from '../ui/resizable-navbar'
+import { AnimatedThemeToggler } from '../ui/animated-theme-toggler'
 
 type Indicator = {
   x: number
@@ -173,12 +174,15 @@ export function NavbarHeader({
 
         <NavLinks links={links} />
 
-        <img
-          src="/images/home/nav-icon.svg"
-          alt=""
-          aria-hidden
-          className="relative z-20 h-12 w-12 shrink-0"
-        />
+        <div className="relative z-20 flex items-center gap-2">
+          <AnimatedThemeToggler className="flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua" />
+          <img
+            src="/images/home/nav-icon.svg"
+            alt=""
+            aria-hidden
+            className="h-12 w-12 shrink-0 invert dark:invert-0"
+          />
+        </div>
       </NavBody>
 
       <MobileNav
@@ -196,10 +200,13 @@ export function NavbarHeader({
             />
           </Link>
 
-          <MobileNavToggle
-            isOpen={isMobileMenuOpen}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          />
+          <div className="flex items-center gap-2">
+            <AnimatedThemeToggler className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua" />
+            <MobileNavToggle
+              isOpen={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            />
+          </div>
         </MobileNavHeader>
 
         <MobileNavMenu
