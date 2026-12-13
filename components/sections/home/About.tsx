@@ -47,7 +47,7 @@ function CountUp({ value, duration = 1800 }: { value: string; duration?: number 
 
 function StatCard({ stat }: { stat: HomeStat }) {
   return (
-    <div className="group relative overflow-clip rounded-[20px] bg-[#040d21] px-[25px] py-8">
+    <div className="group relative overflow-clip rounded-[20px] bg-deep px-[25px] py-8 transition duration-300 group-hover:[box-shadow:0_10px_36px_#0891b247] dark:group-hover:bg-midnight">
       <img
         src="/images/home/stat-ellipse.svg"
         alt=""
@@ -60,7 +60,12 @@ function StatCard({ stat }: { stat: HomeStat }) {
             {/* BERUBAH: tadinya {stat.value} */}
             <CountUp value={String(stat.value)} />
           </p>
-          <img src={stat.icon} alt="" aria-hidden className={stat.iconClass} />
+          <img
+            src={stat.icon}
+            alt=""
+            aria-hidden
+            className={`${stat.iconClass} invert dark:invert-0`}
+          />
         </div>
         <p className="text-2xl font-medium">{stat.label}</p>
       </div>
@@ -99,7 +104,7 @@ export function About() {
             className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,13,33,0)_25%,rgba(8,20,55,0.55)_55%,rgba(6,16,44,0.88)_75%,rgba(4,13,33,0.96)_100%)] transition-opacity duration-700 xl:opacity-0 xl:group-hover:opacity-100"
           />
           <div className="absolute bottom-6 left-6 flex items-center gap-3 transition-all duration-700 ease-out md:bottom-9 md:left-[54px] md:gap-5 xl:translate-y-6 xl:opacity-0 xl:group-hover:translate-y-0 xl:group-hover:opacity-100">
-            <p className="font-display text-[26px] font-semibold leading-[1.1] tracking-[0.72px] text-white md:text-[36px]">
+            <p className="font-display text-[26px] font-semibold leading-[1.1] tracking-[0.72px] text-[#ffffff] md:text-[36px]">
               {about.caption}
             </p>
             <img

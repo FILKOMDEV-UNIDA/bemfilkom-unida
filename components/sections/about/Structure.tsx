@@ -173,7 +173,7 @@ function DivisionSection({ division }: { division: Division }) {
                 type="button"
                 aria-label={`Geser anggota ${title} ke kiri`}
                 onClick={() => scrollByCard(-1)}
-                className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] lg:size-[60px]"
+                className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-[#ffffff] lg:size-[60px]"
               >
                 <ChevronRightIcon className="h-[18px] w-[10px] -scale-x-100 lg:h-[23px] lg:w-3" />
               </button>
@@ -181,7 +181,7 @@ function DivisionSection({ division }: { division: Division }) {
                 type="button"
                 aria-label={`Geser anggota ${title} ke kanan`}
                 onClick={() => scrollByCard(1)}
-                className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] lg:size-[60px]"
+                className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-[#ffffff] lg:size-[60px]"
               >
                 <ChevronRightIcon className="h-[18px] w-[10px] lg:h-[23px] lg:w-3" />
               </button>
