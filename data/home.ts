@@ -42,11 +42,13 @@ export const hero = {
   secondaryCtaHref: '/about',
 }
 
-export const focusAreas = [
-  { label: 'Study & Research', icon: '/images/home/icon-study.svg' },
-  { label: 'Community Services', icon: '/images/home/icon-community.svg' },
-  { label: 'Curhat Fasilitas', icon: '/images/home/icon-curhat.svg' },
-  { label: 'High Achievers', icon: '/images/home/icon-achievers.svg' },
+export const focusAreas: Array<{ label: string; icon?: string }> = [
+  { label: 'LDKM FILKOM', icon: '/images/home/icon-study.svg' },
+  { label: 'Milad FILKOM', icon: '/images/home/icon-community.svg' },
+  { label: 'KPU FILKOM', icon: '/images/home/icon-curhat.svg' },
+  { label: 'Absendulu', icon: '/images/home/icon-achievers.svg' },
+  { label: 'Akademika', icon: '/images/home/icon-study.svg' },
+  { label: 'MenfessFilkom', icon: '/images/home/icon-community.svg' },
 ]
 
 export const about = {

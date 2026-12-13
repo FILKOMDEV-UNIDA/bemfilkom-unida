@@ -55,7 +55,7 @@ export function Timeline() {
           <span className="text-ocean">Programs.</span>
         </p>
         <div className="mt-10 flex flex-col gap-3 xl:mt-[35px] xl:flex-row">
-          <div className="rounded-[18px] bg-[#111827] p-6 md:p-12 xl:w-[738px] xl:shrink-0 xl:px-16 xl:py-14">
+          <div className="rounded-[18px] bg-night p-6 md:p-12 xl:w-[738px] xl:shrink-0 xl:px-16 xl:py-14">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <p className="text-3xl font-bold md:text-4xl">
@@ -122,7 +122,7 @@ export function Timeline() {
               })}
             </div>
           </div>
-          <div className="rounded-[18px] bg-[#111827] p-6 md:p-[30px] xl:flex-1">
+          <div className="rounded-[18px] bg-night p-6 md:p-[30px] xl:flex-1">
             {panelEvent ? (
               <div className="flex h-full flex-col justify-between gap-10">
                 <div className="flex flex-col gap-6">
@@ -154,10 +154,10 @@ export function Timeline() {
                           src={avatar}
                           alt=""
                           aria-hidden
-                          className="size-[52px] rounded-full border-2 border-[#111827] object-cover"
+                          className="size-[52px] rounded-full border-2 border-night object-cover"
                         />
                       ))}
-                      <p className="flex size-[52px] items-center justify-center rounded-full border-2 border-[#111827] bg-deep text-base font-semibold">
+                      <p className="flex size-[52px] items-center justify-center rounded-full border-2 border-night bg-deep text-base font-semibold">
                         {panelEvent.extraMembers}
                       </p>
                     </div>
@@ -169,7 +169,7 @@ export function Timeline() {
                           src={item.icon}
                           alt=""
                           aria-hidden
-                          className={index === 3 ? 'h-8 w-[26px]' : 'size-7'}
+                          className={`${index === 3 ? 'h-8 w-[26px]' : 'size-7'} invert dark:invert-0`}
                         />
                         {item.text}
                       </li>

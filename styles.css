@@ -85,3 +85,40 @@
     100% { transform: translateX(calc(var(--step) * -5)); }
   }
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-magicui-theme-vt='active']::view-transition-group(root) {
+  animation-duration: var(--magicui-theme-toggle-vt-duration);
+}
+
+:root {
+  --color-night: #f4f6f8;
+  --color-midnight: #ffffff;
+  --color-deep: #e8f2f5;
+  --color-aqua: #0e7490;
+  --color-aqua-soft: #0b3548;
+  --color-silver: #64748b;
+  --color-fog: #334155;
+  --color-white: #111827;
+  --color-neutral-300: #6b7280;
+  --color-neutral-400: #4b5563;
+}
+
+.dark {
+  --color-night: #111827;
+  --color-midnight: #040d21;
+  --color-deep: #0b3548;
+  --color-aqua-soft: #e0f7fb;
+  --color-silver: #b2b2b2;
+  --color-fog: #f4f6f8;
+  --color-white: #ffffff;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+}
