@@ -1,5 +1,14 @@
 import { Link } from '@tanstack/react-router'
 import { nav, type NavItem } from '../../data/nav'
+import { socialLinks, type SocialIcon } from '../../data/social'
+import { GitHubIcon, InstagramIcon, LinkedInIcon, TikTokIcon } from '../icons'
+
+const socialIcons: Record<SocialIcon, typeof GitHubIcon> = {
+  github: GitHubIcon,
+  linkedin: LinkedInIcon,
+  instagram: InstagramIcon,
+  tiktok: TikTokIcon,
+}
 
 const programLinks = [
   { href: '#programs', label: 'Program' },
@@ -24,12 +33,24 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
               <p className="font-display text-[50px] font-semibold leading-[1.1] tracking-[1px]">
                 Social media<span className="text-ocean">.</span>
               </p>
-              <img
-                src="/images/home/social-icons.svg"
-                alt=""
-                aria-hidden
-                className="h-6 w-[153px] invert dark:invert-0"
-              />
+              <ul className="flex items-center gap-5 text-fog">
+                {socialLinks.map((link) => {
+                  const Icon = socialIcons[link.icon]
+                  return (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={link.label}
+                        className="block transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+                      >
+                        <Icon className="size-6" />
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
             </div>
           </div>
           <nav className="flex flex-wrap gap-10">

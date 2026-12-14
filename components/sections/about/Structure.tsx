@@ -7,7 +7,7 @@ import {
   ChevronRightIcon,
   GitHubIcon,
   LinkedInIcon,
-} from './icons'
+} from '../../icons'
 
 const wrapClass = 'mx-auto w-[min(1320px,100%-3rem)]'
 const trackClass =
