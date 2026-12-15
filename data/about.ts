@@ -2,6 +2,8 @@ export type Member = {
   name: string
   role: string
   image: string
+  linkedin?: string
+  github?: string
 }
 
 export type Program = {
@@ -20,7 +22,12 @@ export type Division = {
 }
 
 const img = (file: string) => `/images/about/${file}.jpg`
-const member = (name: string, role: string, file: string): Member => ({ name, role, image: img(file) })
+const member = (
+  name: string,
+  role: string,
+  file: string,
+  links?: { linkedin?: string; github?: string },
+): Member => ({ name, role, image: img(file), ...links })
 
 export const BPH: Division = {
   id: 'bph',
@@ -28,8 +35,18 @@ export const BPH: Division = {
   description:
     'Badan Pengurus Harian mengarahkan jalannya organisasi, mengawal program kerja, dan memastikan setiap divisi bergerak menuju tujuan bersama.',
   members: [
-    member('Arinda', 'BPH', 'arinda'),
-    member('Rizky Akbar', 'BPH', 'rizky-akbar'),
+    member('Arinda', 'BPH', 'arinda', {
+      linkedin: 'https://www.linkedin.com/in/arinda-setyo-rini/',
+      github: 'https://github.com/arindasr',
+    }),
+    member('Irman Prasetya', 'BPH', 'irman-prasetya', {
+      linkedin: 'https://id.linkedin.com/in/irman-prasetiya-maulidina-6593263a6',
+    }),
+    member('Amanda Neisya', 'BPH', 'amanda-neisya', {
+      linkedin: 'https://www.linkedin.com/in/amanda-neisya-yulyana/',
+      github: 'https://github.com/AmandaNeisya',
+    }),
+    member('Dziqri Restu', 'BPH', 'dziqri-restu'),
   ],
   programs: [],
 }
@@ -41,10 +58,25 @@ export const DIVISIONS: Division[] = [
     description:
       'Human Resource mendukung pengembangan anggota dengan membantu mereka mengenali potensi, mengasah keterampilan, dan membangun kerja sama tim.',
     members: [
-      member('Alle Imanudin', 'Human Resource', 'alle-imanudin'),
+      member('Alle Imanudin', 'Human Resource', 'alle-imanudin', {
+        linkedin: 'https://www.linkedin.com/in/ali-imannudin/',
+        github: 'https://github.com/aliimndev',
+      }),
       member('Yasin', 'Human Resource', 'yasin'),
-      member('M. Fikri', 'Human Resource', 'm-fikri'),
-      member('Bagus', 'Human Resource', 'bagus'),
+      member('M. Fikri', 'Human Resource', 'm-fikri', {
+        linkedin: 'https://www.linkedin.com/in/muhammad-fikri-b3766a2b1/',
+        github: 'https://github.com/fiksdevploper',
+      }),
+      member('Bagus', 'Human Resource', 'bagus', {
+        linkedin: 'https://www.linkedin.com/in/bagus-raihan-094166340/',
+        github: 'https://github.com/Raigusss',
+      }),
+      member('Raddin Pratama', 'Human Resource', 'raddin-pratama', {
+        linkedin: 'https://www.linkedin.com/in/raddin-pr/',
+      }),
+      member('Sigit Aditya Saputra', 'Human Resource', 'sigit-aditya-saputra', {
+        github: 'https://github.com/Joyy01-zero',
+      }),
     ],
     programs: [
       {
@@ -70,10 +102,27 @@ export const DIVISIONS: Division[] = [
     description:
       'Student Association mewadahi aspirasi mahasiswa dan mendorong keterlibatan mereka melalui kegiatan yang mempererat hubungan antarmahasiswa.',
     members: [
-      member('Rian', 'Student Association', 'rian'),
+      member('Rian', 'Student Association', 'rian', {
+        github: 'https://github.com/ryankaliky07',
+      }),
       member('Safira', 'Student Association', 'safira'),
       member('Aji', 'Student Association', 'aji'),
-      member('Dimas', 'Student Association', 'dimas'),
+      member('Aufa', 'Student Association', 'aufa'),
+      member('Alfida Khaira', 'Student Association', 'alfida-khaira', {
+        linkedin: 'https://www.linkedin.com/in/alfida-khaira-annasa-9098b0445/',
+      }),
+      member('M. Faiz Nasai', 'Student Association', 'm-faiz-nasai', {
+        linkedin: 'https://www.linkedin.com/in/muhamad-faiz-nasai-94ab42455/',
+      }),
+      member('Alfrina Tiara', 'Student Association', 'alfrina-tiara', {
+        github: 'https://github.com/Alfrinatiaraandini1',
+      }),
+      member('Nasywa Nayla', 'Student Association', 'nasywa-nayla', {
+        github: 'https://github.com/nasywanayla119-glitch',
+      }),
+      member('Aldia Riski Fauzi', 'Student Association', 'aldia-riski-fauzi', {
+        github: 'https://github.com/AldiaRiski14',
+      }),
     ],
     programs: [],
   },
@@ -83,10 +132,24 @@ export const DIVISIONS: Division[] = [
     description:
       'Media Information mengelola kanal informasi organisasi, mendokumentasikan kegiatan, dan mengemas kabar terbaru dalam konten yang mudah dipahami.',
     members: [
-      member('Suci', 'Media Information', 'suci'),
-      member('Nadia Putri', 'Media Information', 'nadia-putri'),
-      member('Alzahra', 'Media Information', 'alzahra'),
-      member('Raka Wijaya', 'Media Information', 'raka-wijaya'),
+      member('Suci', 'Media Information', 'suci', {
+        linkedin: 'https://www.linkedin.com/in/suci-avrillia/',
+        github: 'https://github.com/suciavrillia',
+      }),
+      member('Alzahra', 'Media Information', 'alzahra', {
+        github: 'https://github.com/alzahraaja',
+      }),
+      member('Ibnu Ahmar Ihsanudin', 'Media Information', 'ibnu-ahmar-ihsanudin', {
+        linkedin: 'https://www.linkedin.com/in/ibnu-ahmar-112769309?trk=contact-info',
+        github: 'https://github.com/Ahhmmr',
+      }),
+      member('Annisa Citra', 'Media Information', 'annisa-citra', {
+        github: 'https://github.com/annisacitraindramahardika',
+      }),
+      member('Frazelia Arsyanda', 'Media Information', 'frazelia-arsyanda'),
+      member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
+        github: 'https://github.com/RADENROGIB',
+      }),
     ],
     programs: [],
   },
@@ -96,23 +159,25 @@ export const DIVISIONS: Division[] = [
     description:
       'Public Relations menjalin komunikasi dengan pihak luar, menjaga hubungan dengan mitra, dan membuka peluang kolaborasi bagi organisasi.',
     members: [
-      member('Farhan', 'Public Relations', 'farhan'),
-      member('Aditya Satria', 'Public Relations', 'aditya-satria'),
-      member('Kevin Tan', 'Public Relations', 'kevin-tan'),
-      member('Fajar Utama', 'Public Relations', 'fajar-utama'),
-    ],
-    programs: [],
-  },
-  {
-    id: 'koordinasi',
-    titleLines: ['Koordinasi'],
-    description:
-      'Tim Koordinasi menyelaraskan jadwal dan kebutuhan antardivisi agar setiap tim tahu apa yang perlu disiapkan dan kegiatan berjalan lancar.',
-    members: [
-      member('Arif Nugraha', 'Koordinasi', 'arif-nugraha'),
-      member('Galang Aji', 'Koordinasi', 'galang-aji'),
-      member('Reza Putra', 'Koordinasi', 'reza-putra'),
-      member('Naufal', 'Koordinasi', 'naufal'),
+      member('Farhan', 'Public Relations', 'farhan', {
+        github: 'https://github.com/farhanalghifari13',
+      }),
+      member('Sulis Sri Utami', 'Public Relations', 'sulis-sri-utami', {
+        linkedin: 'https://www.linkedin.com/in/sulis-sri-utami-126b68332/',
+        github: 'https://github.com/ujaaa',
+      }),
+      member('Arjuna Aulia Gifari', 'Public Relations', 'arjuna-aulia-gifari', {
+        linkedin:
+          'https://www.linkedin.com/in/arjuna-aulia-74b47a397?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+        github: 'https://github.com/ArjunaAG18',
+      }),
+      member('Nindia Nur Artika', 'Public Relations', 'nindia-nur-artika', {
+        linkedin: 'https://www.linkedin.com/in/nrxtka/',
+        github: 'https://github.com/nrxtka',
+      }),
+      member('Pratama Rizky', 'Public Relations', 'pratama-rizky', {
+        github: 'https://github.com/pratama28226-glitch',
+      }),
     ],
     programs: [],
   },
