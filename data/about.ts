@@ -58,7 +58,7 @@ export const DIVISIONS: Division[] = [
     description:
       'Human Resource mendukung pengembangan anggota dengan membantu mereka mengenali potensi, mengasah keterampilan, dan membangun kerja sama tim.',
     members: [
-      member('Alle Imanudin', 'Human Resource', 'alle-imanudin', {
+      member('Alee', 'Human Resource', 'alee', {
         linkedin: 'https://www.linkedin.com/in/ali-imannudin/',
         github: 'https://github.com/aliimndev',
       }),
@@ -71,10 +71,10 @@ export const DIVISIONS: Division[] = [
         linkedin: 'https://www.linkedin.com/in/bagus-raihan-094166340/',
         github: 'https://github.com/Raigusss',
       }),
-      member('Raddin Pratama', 'Human Resource', 'raddin-pratama', {
+      member('Raddin', 'Human Resource', 'raddin-pratama', {
         linkedin: 'https://www.linkedin.com/in/raddin-pr/',
       }),
-      member('Sigit Aditya Saputra', 'Human Resource', 'sigit-aditya-saputra', {
+      member('Sigit', 'Human Resource', 'sigit-aditya-saputra', {
         github: 'https://github.com/Joyy01-zero',
       }),
     ],
@@ -107,7 +107,7 @@ export const DIVISIONS: Division[] = [
       }),
       member('Safira', 'Student Association', 'safira'),
       member('Aji', 'Student Association', 'aji'),
-      member('Aufa', 'Student Association', 'aufa'),
+      
       member('Alfida Khaira', 'Student Association', 'alfida-khaira', {
         linkedin: 'https://www.linkedin.com/in/alfida-khaira-annasa-9098b0445/',
       }),
@@ -139,14 +139,14 @@ export const DIVISIONS: Division[] = [
       member('Alzahra', 'Media Information', 'alzahra', {
         github: 'https://github.com/alzahraaja',
       }),
-      member('Ibnu Ahmar Ihsanudin', 'Media Information', 'ibnu-ahmar-ihsanudin', {
+      member('Ibnu Ahmar', 'Media Information', 'ibnu-ahmar-ihsanudin', {
         linkedin: 'https://www.linkedin.com/in/ibnu-ahmar-112769309?trk=contact-info',
         github: 'https://github.com/Ahhmmr',
       }),
       member('Annisa Citra', 'Media Information', 'annisa-citra', {
         github: 'https://github.com/annisacitraindramahardika',
       }),
-      member('Frazelia Arsyanda', 'Media Information', 'frazelia-arsyanda'),
+      member('Frazelia', 'Media Information', 'frazelia-arsyanda'),
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
@@ -159,24 +159,25 @@ export const DIVISIONS: Division[] = [
     description:
       'Public Relations menjalin komunikasi dengan pihak luar, menjaga hubungan dengan mitra, dan membuka peluang kolaborasi bagi organisasi.',
     members: [
-      member('Farhan', 'Public Relations', 'farhan', {
-        github: 'https://github.com/farhanalghifari13',
+       member('Pratama Rizky', 'Public Relations', 'pratama-rizky', {
+        github: 'https://github.com/pratama28226-glitch',
       }),
       member('Sulis Sri Utami', 'Public Relations', 'sulis-sri-utami', {
         linkedin: 'https://www.linkedin.com/in/sulis-sri-utami-126b68332/',
         github: 'https://github.com/ujaaa',
       }),
-      member('Arjuna Aulia Gifari', 'Public Relations', 'arjuna-aulia-gifari', {
+      member('Arjuna', 'Public Relations', 'arjuna-aulia-gifari', {
         linkedin:
           'https://www.linkedin.com/in/arjuna-aulia-74b47a397?utm_source=share_via&utm_content=profile&utm_medium=member_android',
         github: 'https://github.com/ArjunaAG18',
       }),
-      member('Nindia Nur Artika', 'Public Relations', 'nindia-nur-artika', {
+      member('Nindia', 'Public Relations', 'nindia-nur-artika', {
         linkedin: 'https://www.linkedin.com/in/nrxtka/',
         github: 'https://github.com/nrxtka',
       }),
-      member('Pratama Rizky', 'Public Relations', 'pratama-rizky', {
-        github: 'https://github.com/pratama28226-glitch',
+     
+         member('Farhan', 'Public Relations', 'farhan', {
+        github: 'https://github.com/farhanalghifari13',
       }),
     ],
     programs: [],
