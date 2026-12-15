@@ -13,7 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
-import { Route as DivisionSlugRouteImport } from './routes/division/$slug'
+import { Route as AboutIndexRouteImport } from './routes/about/index'
+import { Route as AboutSlugRouteImport } from './routes/about/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,48 +36,62 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DivisionSlugRoute = DivisionSlugRouteImport.update({
-  id: '/division/$slug',
-  path: '/division/$slug',
-  getParentRoute: () => rootRouteImport,
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AboutRoute,
+} as any)
+const AboutSlugRoute = AboutSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => AboutRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/division/$slug': typeof DivisionSlugRoute
+  '/about/$slug': typeof AboutSlugRoute
+  '/about/': typeof AboutIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/division/$slug': typeof DivisionSlugRoute
+  '/about/$slug': typeof AboutSlugRoute
+  '/about': typeof AboutIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
+  '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/division/$slug': typeof DivisionSlugRoute
+  '/about/$slug': typeof AboutSlugRoute
+  '/about/': typeof AboutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/events' | '/division/$slug'
+  fullPaths:
+    '/' | '/about' | '/contact' | '/events' | '/about/$slug' | '/about/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/events' | '/division/$slug'
-  id: '__root__' | '/' | '/about' | '/contact' | '/events' | '/division/$slug'
+  to: '/' | '/contact' | '/events' | '/about/$slug' | '/about'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/events'
+    | '/about/$slug'
+    | '/about/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
+  AboutRoute: typeof AboutRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
-  DivisionSlugRoute: typeof DivisionSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,22 +124,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/division/$slug': {
-      id: '/division/$slug'
-      path: '/division/$slug'
-      fullPath: '/division/$slug'
-      preLoaderRoute: typeof DivisionSlugRouteImport
-      parentRoute: typeof rootRouteImport
+    '/about/': {
+      id: '/about/'
+      path: '/'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof AboutRoute
+    }
+    '/about/$slug': {
+      id: '/about/$slug'
+      path: '/$slug'
+      fullPath: '/about/$slug'
+      preLoaderRoute: typeof AboutSlugRouteImport
+      parentRoute: typeof AboutRoute
     }
   }
 }
 
+interface AboutRouteChildren {
+  AboutSlugRoute: typeof AboutSlugRoute
+  AboutIndexRoute: typeof AboutIndexRoute
+}
+
+const AboutRouteChildren: AboutRouteChildren = {
+  AboutSlugRoute: AboutSlugRoute,
+  AboutIndexRoute: AboutIndexRoute,
+}
+
+const AboutRouteWithChildren = AboutRoute._addFileChildren(AboutRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
+  AboutRoute: AboutRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
-  DivisionSlugRoute: DivisionSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
