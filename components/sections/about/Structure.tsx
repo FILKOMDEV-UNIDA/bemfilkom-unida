@@ -51,10 +51,11 @@ function Description({ text }: { text: string }) {
   )
 }
 
-function ProkerLink({ label }: { label: string }) {
+function ProkerLink({ label, slug }: { label: string; slug: string }) {
   return (
     <Link
-      to="/events"
+      to="/about/$slug"
+      params={{ slug }}
       aria-label={`Lihat proker ${label}`}
       className="group inline-flex min-h-[48px] shrink-0 items-center gap-2.5 rounded-[32px] border-2 border-[#1a7a9e] px-5 text-[17px] leading-[1.1] font-medium tracking-[0.02em] whitespace-nowrap text-[#1a7a9e] transition-colors hover:bg-[#1a7a9e]/10 xl:h-[57px] xl:w-[282px] xl:justify-center xl:text-[20px]"
     >
@@ -64,7 +65,7 @@ function ProkerLink({ label }: { label: string }) {
   )
 }
 
-function MemberCard({ member, className }: { member: Member; className: string }) {
+export function MemberCard({ member, className }: { member: Member; className: string }) {
   const [highlighted, setHighlighted] = useState(false)
 
   return (
@@ -127,7 +128,7 @@ function BphSection({ division }: { division: Division }) {
             <Description text={division.description} />
           </div>
           <div className="mt-[30px] xl:mt-[60px]">
-            <ProkerLink label="Badan Pengurus Harian" />
+            <ProkerLink label="Badan Pengurus Harian" slug={division.id} />
           </div>
         </div>
         <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
@@ -167,7 +168,7 @@ function DivisionSection({ division }: { division: Division }) {
         <div className="w-full max-w-[616px]">
           <Description text={division.description} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 xl:mt-[60px]">
-            <ProkerLink label={title} />
+            <ProkerLink label={title} slug={division.id} />
             <div className="ml-auto flex items-center gap-3 xl:gap-[18px]">
               <button
                 type="button"

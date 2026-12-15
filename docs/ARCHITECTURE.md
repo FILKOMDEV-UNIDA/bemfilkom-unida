@@ -39,9 +39,10 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 ├── routes/                    # EVERY page is a route
 │   ├── __root.tsx             # Global layout: <head>, NavbarHeader, <main>, Footer
 │   ├── index.tsx              # /          Home
-│   ├── about.tsx              # /about     About
-│   ├── division/
-│   │   └── $slug.tsx          # /division/<slug>  Division detail, no nav entry
+│   ├── about.tsx              # /about layout (<Outlet />), no nav entry of its own
+│   ├── about/
+│   │   ├── index.tsx          # /about     About (Hero + Structure)
+│   │   └── $slug.tsx          # /about/<slug>  Division proker page, no nav entry
 │   ├── events.tsx             # /events    Event
 │   └── contact.tsx            # /contact   Contact
 │
@@ -53,18 +54,18 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   └── sections/              # Page sections, one folder per page
 │       ├── home/              # Sections for routes/index.tsx
 │       │   └── Hero.tsx
-│       ├── about/             # Sections for routes/about.tsx
-│       │   ├── Intro.tsx
-│       │   └── DivisionCards.tsx
-│       ├── division/          # Sections for routes/division/$slug.tsx
-│       │   └── Detail.tsx
+│       ├── about/             # Sections for routes/about/index.tsx and routes/about/$slug.tsx
+│       │   ├── Hero.tsx
+│       │   ├── Structure.tsx  # BPH + division sections; "lihat proker mereka" links to /about/$slug
+│       │   └── Proker.tsx     # Proker page for one division (accordion + members)
 │       ├── events/            # Sections for routes/events.tsx
 │       │   └── Intro.tsx
 │       └── contact/           # Sections for routes/contact.tsx
 │           └── Intro.tsx
 │
 ├── data/                      # Content and static data (kept out of components)
-│   ├── divisions.ts           # The division list behind /division/<slug>
+│   ├── about.ts               # BPH + divisions (id = slug) behind /about/<slug>, with per-division programs
+│   ├── divisions.ts           # Legacy division list, not routed (owned by the HD-25 task)
 │   └── nav.ts                 # NavItem type + the four navbar/footer links
 │
 ├── hooks/                     # Custom React hooks shared across pages
@@ -169,35 +170,37 @@ Files in `routes/` become URLs automatically:
 | File | URL |
 | --- | --- |
 | `routes/index.tsx` | `/` |
-| `routes/about.tsx` | `/about` |
+| `routes/about.tsx` | `/about` layout (`<Outlet />`) |
+| `routes/about/index.tsx` | `/about` |
+| `routes/about/$slug.tsx` | `/about/human-resource` — one file for every division's proker page, slug comes from `data/about.ts` |
 | `routes/events.tsx` | `/events` |
 | `routes/contact.tsx` | `/contact` |
-| `routes/division/$slug.tsx` | `/division/human-resources` — one file for every division, slug comes from `data/divisions.ts` |
 
 Static segments (no `$`) win over dynamic ones (`$slug`). Always navigate with the `Link` component, **never**
 `<a href>` — a plain anchor forces a full reload and kills client-side navigation.
 
 A route does not have to be in the navbar. `data/nav.ts` holds the four menu entries (`/`, `/about`, `/events`,
-`/contact`); the divisions are reached only from the cards on `/about`. Both navbar and footer read
-`data/nav.ts`, so a page is in the menu in both places or in neither.
+`/contact`); the division proker pages are reached only from the "lihat proker mereka" buttons on `/about`.
+Both navbar and footer read `data/nav.ts`, so a page is in the menu in both places or in neither.
 
 ### One route, many pages: `$slug`
 
-Adding a division must not mean adding a route file. `/division/<slug>` is a single route; the list lives in
-`data/divisions.ts`:
+Adding a division must not mean adding a route file. `/about/<slug>` is a single child route of the `/about`
+layout (`routes/about.tsx` renders `<Outlet />`; `routes/about/index.tsx` is the `/about` page itself, so
+clicking a division stays under `/about`). The list lives in `data/about.ts` — `BPH` plus `DIVISIONS`, where
+each section's `id` is its slug and each section carries its own `programs` (title, plus optional description,
+background and goals):
 
 ```ts
-export type Division = { slug: string, name: string, description: string }
-
-export const divisions: Division[] = [
-  { slug: 'human-resources', name: 'Human Resources', description: '...' },
-]
+export type Division = { id: string, titleLines: string[], description: string, members: Member[], programs: Program[] }
 ```
 
-`components/sections/about/DivisionCards.tsx` maps that list to `<Link to="/division/$slug" params={{ slug }} />`;
-`routes/division/$slug.tsx` looks the slug up and renders `components/sections/division/Detail.tsx`. Adding,
-renaming or removing a division is then a `data/divisions.ts` edit — no new file, no `routeTree.gen.ts`
-regeneration. An unknown slug renders the "not found" branch instead of crashing.
+`components/sections/about/Structure.tsx` links every section to `<Link to="/about/$slug" params={{ slug: division.id }} />`;
+`routes/about/$slug.tsx` looks the slug up in `[BPH, ...DIVISIONS]` and renders
+`components/sections/about/Proker.tsx`. Adding, renaming or removing a division is then a `data/about.ts` edit —
+no new file, no `routeTree.gen.ts` regeneration. An unknown slug renders the "not found" branch instead of
+crashing. Filling in another division's proker list is also just `programs` data — divisions without programs
+render the hero and members sections only.
 
 Use `$slug` only when the pages are the same shape with different content. A genuinely different layout is its
 own route file.
@@ -227,7 +230,7 @@ function Program() {
 
 If the page belongs in the menu, add `{ to: '/program', label: 'Program' }` to `data/nav.ts` — navbar **and**
 footer update together because both read from that single source. A page reached only from a card on another
-page (`/division`) gets no nav entry. `routeTree.gen.ts` is regenerated automatically by the dev server, or
+page (`/about/$slug`) gets no nav entry. `routeTree.gen.ts` is regenerated automatically by the dev server, or
 manually with `bun run generate-routes`.
 
 ---

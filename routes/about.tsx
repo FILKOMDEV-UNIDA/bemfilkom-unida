@@ -1,16 +1,9 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { Hero } from '../components/sections/about/Hero'
-import { Structure } from '../components/sections/about/Structure'
+import { Outlet, createFileRoute } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/about')({
-  component: About,
+  component: AboutLayout,
 })
 
-function About() {
-  return (
-    <>
-      <Hero />
-      <Structure />
-    </>
-  )
+function AboutLayout() {
+  return <Outlet />
 }

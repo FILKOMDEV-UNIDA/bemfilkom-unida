@@ -4,11 +4,19 @@ export type Member = {
   image: string
 }
 
+export type Program = {
+  title: string
+  description?: string
+  background?: string
+  goals?: string[]
+}
+
 export type Division = {
   id: string
   titleLines: string[]
   description: string
   members: Member[]
+  programs: Program[]
 }
 
 const img = (file: string) => `/images/about/${file}.jpg`
@@ -23,6 +31,7 @@ export const BPH: Division = {
     member('Arinda', 'BPH', 'arinda'),
     member('Rizky Akbar', 'BPH', 'rizky-akbar'),
   ],
+  programs: [],
 }
 
 export const DIVISIONS: Division[] = [
@@ -37,6 +46,23 @@ export const DIVISIONS: Division[] = [
       member('M. Fikri', 'Human Resource', 'm-fikri'),
       member('Bagus', 'Human Resource', 'bagus'),
     ],
+    programs: [
+      {
+        title: 'Open Karir',
+        description:
+          'Program pengenalan dan praktik langsung mengenai personal branding serta LinkedIn, ditutup dengan sesi foto profil profesional bagi mahasiswa FILKOM.',
+        background:
+          'Banyak mahasiswa FILKOM belum memanfaatkan LinkedIn dan personal branding sejak awal kuliah, padahal pengalaman organisasi, proyek, dan sertifikasi dapat mulai didokumentasikan sedari dini.',
+        goals: [
+          'Meningkatkan kesadaran mahasiswa akan pentingnya personal branding dan portofolio.',
+          'Membekali cara membuat dan mengoptimalkan profil LinkedIn.',
+          'Menyediakan foto profil profesional untuk kebutuhan LinkedIn/CV.',
+        ],
+      },
+      { title: 'Anti Limit' },
+      { title: 'Hello World' },
+      { title: 'Academica' },
+    ],
   },
   {
     id: 'student-association',
@@ -49,6 +75,7 @@ export const DIVISIONS: Division[] = [
       member('Aji', 'Student Association', 'aji'),
       member('Dimas', 'Student Association', 'dimas'),
     ],
+    programs: [],
   },
   {
     id: 'media-information',
@@ -61,6 +88,7 @@ export const DIVISIONS: Division[] = [
       member('Alzahra', 'Media Information', 'alzahra'),
       member('Raka Wijaya', 'Media Information', 'raka-wijaya'),
     ],
+    programs: [],
   },
   {
     id: 'public-relations',
@@ -73,6 +101,7 @@ export const DIVISIONS: Division[] = [
       member('Kevin Tan', 'Public Relations', 'kevin-tan'),
       member('Fajar Utama', 'Public Relations', 'fajar-utama'),
     ],
+    programs: [],
   },
   {
     id: 'koordinasi',
@@ -85,5 +114,6 @@ export const DIVISIONS: Division[] = [
       member('Reza Putra', 'Koordinasi', 'reza-putra'),
       member('Naufal', 'Koordinasi', 'naufal'),
     ],
+    programs: [],
   },
 ]
