@@ -11,9 +11,9 @@ const socialIcons: Record<SocialIcon, typeof GitHubIcon> = {
 }
 
 const programLinks = [
-  { href: '#programs', label: 'Program' },
-  { href: '#timeline', label: 'Timeline' },
-  { href: '#news', label: 'News' },
+  { hash: 'programs', label: 'Program' },
+  { hash: 'timeline', label: 'Timeline' },
+  { hash: 'news', label: 'News' },
 ]
 
 export function Footer({ links = nav }: { links?: NavItem[] }) {
@@ -25,7 +25,7 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
             <div className="flex items-center gap-4">
               <img src="/logo-bem.webp" alt="BEM FILKOM UNIDA" className="h-[88px] w-auto" />
               <div className="flex flex-col gap-4 text-xl font-bold leading-normal">
-                <p>Bem Fakultas Ilmu Komputer</p>
+                <p>BEM Fakultas Ilmu Komputer</p>
                 <p>Universitas Djuanda</p>
               </div>
             </div>
@@ -68,9 +68,14 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
               <p className="text-[22px] font-bold">Program</p>
               <div className="flex flex-col gap-[14px] text-[20px] text-fog">
                 {programLinks.map((link) => (
-                  <a key={link.href} href={link.href} className="transition-colors hover:text-white">
+                  <Link
+                    key={link.hash}
+                    to="/"
+                    hash={link.hash}
+                    className="transition-colors hover:text-white"
+                  >
                     {link.label}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>

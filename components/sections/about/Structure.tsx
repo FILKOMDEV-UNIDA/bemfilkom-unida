@@ -138,13 +138,34 @@ export function MemberCard({ member, className }: { member: Member; className: s
   )
 }
 
-function DivisionSection({
-  division,
-  accentInitials = false,
-}: {
-  division: Division
-  accentInitials?: boolean
-}) {
+function BphSection({ division }: { division: Division }) {
+  return (
+    <section
+      id={division.id}
+      aria-labelledby={`${division.id}-title`}
+      className={`${wrapClass} mt-[120px] scroll-mt-32 xl:mt-[200px]`}
+    >
+      <div className="grid gap-12 xl:grid-cols-3 xl:gap-6">
+        <div>
+          <SectionTitle id={division.id} lines={division.titleLines} accentInitials />
+          <div className="mt-10 max-w-[424px]">
+            <Description text={division.description} />
+          </div>
+          <div className="mt-[30px] xl:mt-[60px]">
+            <ProkerLink label="Badan Pengurus Harian" slug={division.id} />
+          </div>
+        </div>
+        <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
+          {division.members.slice(0, 2).map((member) => (
+            <MemberCard key={member.name} member={member} className="pb-[30px]" />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function DivisionSection({ division }: { division: Division }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const title = division.titleLines.join(' ').replace(/\.$/, '')
 
@@ -167,7 +188,7 @@ function DivisionSection({
       className="mt-[120px] scroll-mt-32 xl:mt-[186px] xl:[#bph+&]:mt-[182px]"
     >
       <div className={`${wrapClass} grid gap-8 xl:min-h-[183px] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-6 min-[1368px]:grid-cols-[minmax(0,1fr)_616px]`}>
-        <SectionTitle id={division.id} lines={division.titleLines} accentInitials={accentInitials} />
+        <SectionTitle id={division.id} lines={division.titleLines} />
         <div className="w-full max-w-[616px]">
           <Description text={division.description} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 xl:mt-[60px]">
@@ -216,7 +237,7 @@ function DivisionSection({
 export function Structure() {
   return (
     <>
-      <DivisionSection division={BPH} accentInitials />
+      <BphSection division={BPH} />
 
       {DIVISIONS.map((division) => (
         <DivisionSection key={division.id} division={division} />

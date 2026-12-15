@@ -1,6 +1,6 @@
 
 import { motion } from 'motion/react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { nav, type NavItem } from '../../data/nav'
 
@@ -130,6 +130,26 @@ export function NavbarHeader({
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+
+  const handleLogoClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    setIsMobileMenuOpen(false)
+    if (
+      pathname !== '/' ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      return
+    }
+    event.preventDefault()
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -157,6 +177,7 @@ export function NavbarHeader({
       >
         <Link
           to="/"
+          onClick={handleLogoClick}
           className="relative z-20 mr-4 flex items-center gap-3 px-2 py-1"
         >
           <img
@@ -184,7 +205,7 @@ export function NavbarHeader({
           }`}
       >
         <MobileNavHeader className="[&_svg]:text-white">
-          <Link to="/" className="flex items-center gap-3 px-2 py-1">
+          <Link to="/" onClick={handleLogoClick} className="flex items-center gap-3 px-2 py-1">
             <img
               src="/logo-bem.webp"
               alt="BEM FILKOM UNIDA"

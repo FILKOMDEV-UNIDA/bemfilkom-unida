@@ -57,7 +57,6 @@ function StatCard({ stat }: { stat: HomeStat }) {
       <div className="relative flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <p className="font-display text-5xl font-semibold tracking-[0.02em]">
-            {/* BERUBAH: tadinya {stat.value} */}
             <CountUp value={String(stat.value)} />
           </p>
           <img
@@ -82,7 +81,7 @@ export function About() {
       <div className="flex flex-col gap-12 xl:flex-row xl:items-stretch">
         <div className="xl:w-[760px]">
           <h2 className="font-display text-[44px] font-semibold leading-[1.1] tracking-[0.02em] md:text-6xl">
-            Badan Eksekutif Mahasiswa <span className="text-ocean">Filkom.</span>
+            Badan Eksekutif Mahasiswa <span className="text-ocean">FILKOM.</span>
           </h2>
           <p className="mt-[30px] text-[20px] leading-[1.23] tracking-[0.52px] text-fog md:text-[26px]">
             {about.intro}
