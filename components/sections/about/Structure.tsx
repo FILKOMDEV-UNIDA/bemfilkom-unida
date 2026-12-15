@@ -88,10 +88,34 @@ export function MemberCard({ member, className }: { member: Member; className: s
           {member.name}
         </h3>
         <p className={`${trimText} mt-3 text-sm leading-[0.9817] text-silver`}>{member.role}</p>
-        <div aria-hidden="true" className="mt-6 flex items-start justify-between text-fog">
+        <div className="mt-6 flex items-start justify-between text-fog">
           <span className="flex items-center gap-5">
-            <LinkedInIcon className="size-6" />
-            <GitHubIcon className="size-6" />
+            {member.linkedin ? (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`LinkedIn ${member.name}`}
+                className="relative z-10 inline-flex transition hover:text-white"
+              >
+                <LinkedInIcon className="size-6" />
+              </a>
+            ) : (
+              <LinkedInIcon className="size-6" />
+            )}
+            {member.github ? (
+              <a
+                href={member.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`GitHub ${member.name}`}
+                className="relative z-10 inline-flex transition hover:text-white"
+              >
+                <GitHubIcon className="size-6" />
+              </a>
+            ) : (
+              <GitHubIcon className="size-6" />
+            )}
           </span>
           <ArrowUpRightIcon className="size-5" />
         </div>
@@ -114,34 +138,13 @@ export function MemberCard({ member, className }: { member: Member; className: s
   )
 }
 
-function BphSection({ division }: { division: Division }) {
-  return (
-    <section
-      id={division.id}
-      aria-labelledby={`${division.id}-title`}
-      className={`${wrapClass} mt-[120px] scroll-mt-32 xl:mt-[200px]`}
-    >
-      <div className="grid gap-12 xl:grid-cols-3 xl:gap-6">
-        <div>
-          <SectionTitle id={division.id} lines={division.titleLines} accentInitials />
-          <div className="mt-10 max-w-[424px]">
-            <Description text={division.description} />
-          </div>
-          <div className="mt-[30px] xl:mt-[60px]">
-            <ProkerLink label="Badan Pengurus Harian" slug={division.id} />
-          </div>
-        </div>
-        <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
-          {division.members.map((member) => (
-            <MemberCard key={member.name} member={member} className="pb-[30px]" />
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function DivisionSection({ division }: { division: Division }) {
+function DivisionSection({
+  division,
+  accentInitials = false,
+}: {
+  division: Division
+  accentInitials?: boolean
+}) {
   const trackRef = useRef<HTMLDivElement>(null)
   const title = division.titleLines.join(' ').replace(/\.$/, '')
 
@@ -164,7 +167,7 @@ function DivisionSection({ division }: { division: Division }) {
       className="mt-[120px] scroll-mt-32 xl:mt-[186px] xl:[#bph+&]:mt-[182px]"
     >
       <div className={`${wrapClass} grid gap-8 xl:min-h-[183px] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-6 min-[1368px]:grid-cols-[minmax(0,1fr)_616px]`}>
-        <SectionTitle id={division.id} lines={division.titleLines} />
+        <SectionTitle id={division.id} lines={division.titleLines} accentInitials={accentInitials} />
         <div className="w-full max-w-[616px]">
           <Description text={division.description} />
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 xl:mt-[60px]">
@@ -213,7 +216,7 @@ function DivisionSection({ division }: { division: Division }) {
 export function Structure() {
   return (
     <>
-      <BphSection division={BPH} />
+      <DivisionSection division={BPH} accentInitials />
 
       {DIVISIONS.map((division) => (
         <DivisionSection key={division.id} division={division} />
