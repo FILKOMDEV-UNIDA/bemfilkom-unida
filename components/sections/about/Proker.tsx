@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import type { Division, Program } from '../../../data/about'
-import { ChevronRightIcon } from './icons'
+import { ChevronRightIcon } from '../../icons'
 import { MemberCard } from './Structure'
 
 const wrapClass = 'mx-auto w-[min(1320px,100%-3rem)]'
