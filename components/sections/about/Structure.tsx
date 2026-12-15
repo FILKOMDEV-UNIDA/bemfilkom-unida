@@ -156,7 +156,7 @@ function BphSection({ division }: { division: Division }) {
           </div>
         </div>
         <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
-          {division.members.map((member) => (
+          {division.members.slice(0, 2).map((member) => (
             <MemberCard key={member.name} member={member} className="pb-[30px]" />
           ))}
         </div>
