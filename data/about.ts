@@ -47,6 +47,10 @@ export const BPH: Division = {
       github: 'https://github.com/AmandaNeisya',
     }),
     member('Dziqri Restu', 'BPH', 'dziqri-restu'),
+    member('Abilpa Siti Kholifah', 'Bendahara BPH', 'abilpa-siti-kholifah', {
+      linkedin: 'https://www.linkedin.com/in/abilfa-siti-kholifah-84145b188/',
+      github: 'https://github.com/abilpa',
+    }),
   ],
   programs: [],
 }
@@ -183,6 +187,7 @@ export const DIVISIONS: Division[] = [
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
+      member('Farhan 25', 'Media Information', 'farhan-25'),
     ],
     programs: [],
   },
@@ -208,10 +213,10 @@ export const DIVISIONS: Division[] = [
         linkedin: 'https://www.linkedin.com/in/nrxtka/',
         github: 'https://github.com/nrxtka',
       }),
-     
-         member('Farhan', 'Public Relations', 'farhan', {
+      member('Farhan', 'Public Relations', 'farhan', {
         github: 'https://github.com/farhanalghifari13',
       }),
+      member('Lia', 'Public Relations', 'lia'),
     ],
     programs: [],
   },
