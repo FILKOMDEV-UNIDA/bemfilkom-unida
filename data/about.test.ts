@@ -14,15 +14,13 @@ describe('about data', () => {
       'student-association',
       'media-information',
       'public-relations',
-      'koordinasi',
     ])
   })
 
-  test('member counts: BPH 2, each division 4', () => {
-    expect(BPH.members).toHaveLength(2)
-    for (const division of DIVISIONS) expect(division.members).toHaveLength(4)
-    expect(members).toHaveLength(22)
-    expect(new Set(members.map((member) => member.name)).size).toBe(22)
+  test('member counts per section', () => {
+    expect(sections.map((section) => section.members.length)).toEqual([4, 6, 8, 6, 5])
+    expect(members).toHaveLength(29)
+    expect(new Set(members.map((member) => member.name)).size).toBe(29)
   })
 
   test('ids are url safe slugs for /about/$slug', () => {

@@ -88,10 +88,34 @@ export function MemberCard({ member, className }: { member: Member; className: s
           {member.name}
         </h3>
         <p className={`${trimText} mt-3 text-sm leading-[0.9817] text-silver`}>{member.role}</p>
-        <div aria-hidden="true" className="mt-6 flex items-start justify-between text-fog">
+        <div className="mt-6 flex items-start justify-between text-fog">
           <span className="flex items-center gap-5">
-            <LinkedInIcon className="size-6" />
-            <GitHubIcon className="size-6" />
+            {member.linkedin ? (
+              <a
+                href={member.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`LinkedIn ${member.name}`}
+                className="relative z-10 inline-flex transition hover:text-white"
+              >
+                <LinkedInIcon className="size-6" />
+              </a>
+            ) : (
+              <LinkedInIcon className="size-6" />
+            )}
+            {member.github ? (
+              <a
+                href={member.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`GitHub ${member.name}`}
+                className="relative z-10 inline-flex transition hover:text-white"
+              >
+                <GitHubIcon className="size-6" />
+              </a>
+            ) : (
+              <GitHubIcon className="size-6" />
+            )}
           </span>
           <ArrowUpRightIcon className="size-5" />
         </div>
@@ -132,7 +156,7 @@ function BphSection({ division }: { division: Division }) {
           </div>
         </div>
         <div className="mx-auto grid w-full max-w-[460px] gap-6 sm:max-w-none sm:grid-cols-2 xl:col-span-2 xl:items-start">
-          {division.members.map((member) => (
+          {division.members.slice(0, 2).map((member) => (
             <MemberCard key={member.name} member={member} className="pb-[30px]" />
           ))}
         </div>
