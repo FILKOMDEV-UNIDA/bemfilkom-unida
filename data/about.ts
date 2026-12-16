@@ -45,6 +45,7 @@ export const DIVISIONS: Division[] = [
       member('Yasin', 'Human Resource', 'yasin'),
       member('M. Fikri', 'Human Resource', 'm-fikri'),
       member('Bagus', 'Human Resource', 'bagus'),
+      member('Sigit', 'Human Resource', 'aditya-satria'),
     ],
     programs: [
       {
@@ -59,9 +60,42 @@ export const DIVISIONS: Division[] = [
           'Menyediakan foto profil profesional untuk kebutuhan LinkedIn/CV.',
         ],
       },
-      { title: 'Anti Limit' },
-      { title: 'Hello World' },
-      { title: 'Academica' },
+      {
+        title: 'Anti Limit',
+        description:
+          'Digitalisasi internal fakultas: website untuk BEM, DPM, dan pusat informasi kegiatan seluruh organisasi mahasiswa.',
+        background:
+          'Informasi kegiatan organisasi mahasiswa masih tersebar di banyak tempat, sehingga perlu satu pusat informasi yang terintegrasi.',
+        goals: [
+          'Membangun website internal untuk BEM dan DPM.',
+          'Menyediakan pusat informasi kegiatan seluruh organisasi mahasiswa.',
+          'Mendorong digitalisasi organisasi di lingkungan fakultas.',
+        ],
+      },
+      {
+        title: 'Hello World',
+        description:
+          'Kolaborasi pengembangan website BEM di seluruh fakultas Universitas Djuanda sebagai sarana informasi dan digitalisasi organisasi.',
+        background:
+          'Tiap fakultas punya kebutuhan informasi sendiri, dan belum semua BEM memiliki website sebagai sarana informasi resmi.',
+        goals: [
+          'Berkolaborasi mengembangkan website BEM antarfakultas.',
+          'Menyediakan sarana informasi yang mudah diakses mahasiswa.',
+          'Mendorong digitalisasi organisasi mahasiswa se-UNIDA.',
+        ],
+      },
+      {
+        title: 'Akademika',
+        description:
+          'Ruang belajar bersama lintas angkatan untuk berbagi ilmu, berdiskusi, dan mendapatkan informasi seputar kegiatan serta event IT.',
+        background:
+          'Mahasiswa dari berbagai angkatan belum punya wadah bersama untuk berbagi pemahaman dan saling membantu dalam belajar.',
+        goals: [
+          'Membangun komunitas belajar lintas angkatan.',
+          'Memfasilitasi berbagi ilmu dan diskusi.',
+          'Menyebarkan informasi kegiatan dan event IT.',
+        ],
+      },
     ],
   },
   {
