@@ -56,7 +56,7 @@ export const contactLocation = {
   label: 'Location',
   value: 'Fakultas Ilmu Komputer UNIDA',
   href: 'https://maps.app.goo.gl/3ZCKUbBeFmpPtBn67',
-  image: '/images/contact/map.png',
+  image: '/images/contact/map.webp',
 }
 
 export const contactForm: {

@@ -104,7 +104,7 @@ export function Hero() {
           <h1 ref={titleRef} className="absolute inset-0 will-change-transform">
             <span className="sr-only">Kabinet Ekakarsa</span>
             <img
-              src="/images/about/hero-text.png"
+              src="/images/about/hero-text.webp"
               alt=""
               aria-hidden="true"
               width="2400"

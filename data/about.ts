@@ -21,7 +21,7 @@ export type Division = {
   programs: Program[]
 }
 
-const img = (file: string) => `/images/about/${file}.jpg`
+const img = (file: string) => `/images/about/${file}.webp`
 const member = (
   name: string,
   role: string,
@@ -58,7 +58,7 @@ export const DIVISIONS: Division[] = [
     description:
       'Human Resource mendukung pengembangan anggota dengan membantu mereka mengenali potensi, mengasah keterampilan, dan membangun kerja sama tim.',
     members: [
-      member('Alee', 'Human Resource', 'alee', {
+      member('Alee', 'Human Resource', 'ale', {
         linkedin: 'https://www.linkedin.com/in/ali-imannudin/',
         github: 'https://github.com/aliimndev',
       }),
