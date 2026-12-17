@@ -2,6 +2,8 @@ export type Member = {
   name: string
   role: string
   image: string
+  imageScale?: number
+  imagePosition?: string
   linkedin?: string
   github?: string
 }
@@ -26,8 +28,13 @@ const member = (
   name: string,
   role: string,
   file: string,
-  links?: { linkedin?: string; github?: string },
-): Member => ({ name, role, image: img(file), ...links })
+  options?: {
+    imageScale?: number
+    imagePosition?: string
+    linkedin?: string
+    github?: string
+  },
+): Member => ({ name, role, image: img(file), ...options })
 
 export const BPH: Division = {
   id: 'bph',
@@ -187,7 +194,10 @@ export const DIVISIONS: Division[] = [
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
-      member('Farhan 25', 'Media Information', 'farhan-25'),
+      member('Farhan 25', 'Media Information', 'farhan-25', {
+        imageScale: 1.25,
+        imagePosition: '50% 20%',
+      }),
     ],
     programs: [],
   },
@@ -216,7 +226,10 @@ export const DIVISIONS: Division[] = [
       member('Farhan', 'Public Relations', 'farhan', {
         github: 'https://github.com/farhanalghifari13',
       }),
-      member('Lia', 'Public Relations', 'lia'),
+      member('Lia', 'Public Relations', 'lia', {
+        imageScale: 1.35,
+        imagePosition: '50% 50%',
+      }),
     ],
     programs: [],
   },
