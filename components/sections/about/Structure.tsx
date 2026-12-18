@@ -80,6 +80,10 @@ export function MemberCard({ member, className }: { member: Member; className: s
           height="708"
           loading="lazy"
           decoding="async"
+          style={{
+            objectPosition: member.imagePosition,
+            transform: member.imageScale ? `scale(${member.imageScale})` : undefined,
+          }}
           className="h-full w-full object-cover"
         />
       </div>

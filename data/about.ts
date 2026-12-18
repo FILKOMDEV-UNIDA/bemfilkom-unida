@@ -2,6 +2,8 @@ export type Member = {
   name: string
   role: string
   image: string
+  imageScale?: number
+  imagePosition?: string
   linkedin?: string
   github?: string
 }
@@ -26,8 +28,13 @@ const member = (
   name: string,
   role: string,
   file: string,
-  links?: { linkedin?: string; github?: string },
-): Member => ({ name, role, image: img(file), ...links })
+  options?: {
+    imageScale?: number
+    imagePosition?: string
+    linkedin?: string
+    github?: string
+  },
+): Member => ({ name, role, image: img(file), ...options })
 
 export const BPH: Division = {
   id: 'bph',
@@ -47,6 +54,10 @@ export const BPH: Division = {
       github: 'https://github.com/AmandaNeisya',
     }),
     member('Dziqri Restu', 'BPH', 'dziqri-restu'),
+    member('Abilpa Siti Kholifah', 'Bendahara BPH', 'abilpa-siti-kholifah', {
+      linkedin: 'https://www.linkedin.com/in/abilfa-siti-kholifah-84145b188/',
+      github: 'https://github.com/abilpa',
+    }),
   ],
   programs: [],
 }
@@ -91,9 +102,42 @@ export const DIVISIONS: Division[] = [
           'Menyediakan foto profil profesional untuk kebutuhan LinkedIn/CV.',
         ],
       },
-      { title: 'Anti Limit' },
-      { title: 'Hello World' },
-      { title: 'Academica' },
+      {
+        title: 'Anti Limit',
+        description:
+          'Digitalisasi internal fakultas: website untuk BEM, DPM, dan pusat informasi kegiatan seluruh organisasi mahasiswa.',
+        background:
+          'Informasi kegiatan organisasi mahasiswa masih tersebar di banyak tempat, sehingga perlu satu pusat informasi yang terintegrasi.',
+        goals: [
+          'Membangun website internal untuk BEM dan DPM.',
+          'Menyediakan pusat informasi kegiatan seluruh organisasi mahasiswa.',
+          'Mendorong digitalisasi organisasi di lingkungan fakultas.',
+        ],
+      },
+      {
+        title: 'Hello World',
+        description:
+          'Kolaborasi pengembangan website BEM di seluruh fakultas Universitas Djuanda sebagai sarana informasi dan digitalisasi organisasi.',
+        background:
+          'Tiap fakultas punya kebutuhan informasi sendiri, dan belum semua BEM memiliki website sebagai sarana informasi resmi.',
+        goals: [
+          'Berkolaborasi mengembangkan website BEM antarfakultas.',
+          'Menyediakan sarana informasi yang mudah diakses mahasiswa.',
+          'Mendorong digitalisasi organisasi mahasiswa se-UNIDA.',
+        ],
+      },
+      {
+        title: 'Academica',
+        description:
+          'Ruang belajar bersama lintas angkatan untuk berbagi ilmu, berdiskusi, dan mendapatkan informasi seputar kegiatan serta event IT.',
+        background:
+          'Mahasiswa dari berbagai angkatan belum punya wadah bersama untuk berbagi pemahaman dan saling membantu dalam belajar.',
+        goals: [
+          'Membangun komunitas belajar lintas angkatan.',
+          'Memfasilitasi berbagi ilmu dan diskusi.',
+          'Menyebarkan informasi kegiatan dan event IT.',
+        ],
+      },
     ],
   },
   {
@@ -150,6 +194,10 @@ export const DIVISIONS: Division[] = [
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
+      member('Farhan 25', 'Media Information', 'farhan-25', {
+        imageScale: 1.25,
+        imagePosition: '50% 20%',
+      }),
     ],
     programs: [],
   },
@@ -175,9 +223,12 @@ export const DIVISIONS: Division[] = [
         linkedin: 'https://www.linkedin.com/in/nrxtka/',
         github: 'https://github.com/nrxtka',
       }),
-     
-         member('Farhan', 'Public Relations', 'farhan', {
+      member('Farhan', 'Public Relations', 'farhan', {
         github: 'https://github.com/farhanalghifari13',
+      }),
+      member('Lia', 'Public Relations', 'lia', {
+        imageScale: 1.35,
+        imagePosition: '50% 50%',
       }),
     ],
     programs: [],
