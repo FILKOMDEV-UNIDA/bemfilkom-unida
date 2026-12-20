@@ -39,10 +39,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="id">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light')}}catch(e){}",
+          }}
+        />
       </head>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col bg-[var(--bg)] font-sans text-[var(--text)] antialiased">
         <NavbarHeader />
-        <main className="mx-auto w-full max-w-5xl flex-1">{children}</main>
+        <main className="mx-auto w-full max-w-7xl flex-1">{children}</main>
         <Footer />
         <TanStackDevtools
           config={{

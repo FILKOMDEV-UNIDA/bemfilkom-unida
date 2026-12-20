@@ -287,8 +287,8 @@ describe('nav', () => {
 })
 ```
 
-- No linter and no component-rendering tests yet. Add `@happy-dom/global-registrator` only when the first real
-  component test is written — plain `bun test` covers pure logic and data without it.
+- Component and interaction tests run on `@happy-dom/global-registrator` with `react-dom/client` and `act` —
+  no testing library. Register the DOM before importing `react-dom/client` (dynamic import after registration).
 
 ---
 
