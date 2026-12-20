@@ -53,7 +53,7 @@ export function NavbarHeader({ links = nav }: { links?: NavItem[] }) {
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6">
         <Link to="/" className="flex items-center gap-3">
-          <BrandLogo className="h-10 w-10 shrink-0" />
+          <BrandLogo className="h-11 w-11 shrink-0" />
           <span className="flex flex-col text-[13px] font-semibold leading-tight tracking-tight text-[var(--text)]">
             <span>BEM Fakultas Ilmu Komputer</span>
             <span>Universitas Djuanda</span>
