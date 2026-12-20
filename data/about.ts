@@ -47,6 +47,10 @@ export const BPH: Division = {
       github: 'https://github.com/AmandaNeisya',
     }),
     member('Dziqri Restu', 'BPH', 'dziqri-restu'),
+    member('Abilpa Siti Kholifah', 'BPH', 'abilpa-siti-kholifah', {
+      linkedin: 'https://www.linkedin.com/in/abilfa-siti-kholifah-84145b188/',
+      github: 'https://github.com/abilpa',
+    }),
   ],
   programs: [],
 }
@@ -106,8 +110,7 @@ export const DIVISIONS: Division[] = [
         github: 'https://github.com/ryankaliky07',
       }),
       member('Safira', 'Student Association', 'safira'),
-      member('Aji', 'Student Association', 'aji'),
-      
+      member('Elsa Aulia', 'Student Association', 'elsa-aulia'),
       member('Alfida Khaira', 'Student Association', 'alfida-khaira', {
         linkedin: 'https://www.linkedin.com/in/alfida-khaira-annasa-9098b0445/',
       }),
@@ -117,12 +120,16 @@ export const DIVISIONS: Division[] = [
       member('Alfrina Tiara', 'Student Association', 'alfrina-tiara', {
         github: 'https://github.com/Alfrinatiaraandini1',
       }),
-      member('Nasywa Nayla', 'Student Association', 'nasywa-nayla', {
-        github: 'https://github.com/nasywanayla119-glitch',
-      }),
       member('Aldia Riski Fauzi', 'Student Association', 'aldia-riski-fauzi', {
         github: 'https://github.com/AldiaRiski14',
       }),
+      member('Nasywa Nayla', 'Student Association', 'nasywa-nayla', {
+        github: 'https://github.com/nasywanayla119-glitch',
+      }),
+      member('Tubagus M. Ihsan', 'Student Association', 'tubagus-m-ihsan'),
+      member('Nurjihan Djakwan', 'Student Association', 'nurjihan-djakwan'),
+      member('Indria Nur Putri', 'Student Association', 'indria-nur-putri'),
+      member('Aji', 'Student Association', 'aji'),
     ],
     programs: [],
   },
@@ -176,8 +183,12 @@ export const DIVISIONS: Division[] = [
         github: 'https://github.com/nrxtka',
       }),
      
-         member('Farhan', 'Public Relations', 'farhan', {
+      member('Ghifari Hendrawansyah', 'Public Relations', 'ghifari-hendrawansyah'),
+      member('Farhan', 'Public Relations', 'farhan', {
         github: 'https://github.com/farhanalghifari13',
+      }),
+      member('Lia Nur Awalia', 'Public Relations', 'lia-nur-awalia', {
+        github: 'https://github.com/haiyaya3',
       }),
     ],
     programs: [],
