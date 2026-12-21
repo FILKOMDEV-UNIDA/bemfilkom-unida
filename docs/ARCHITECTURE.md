@@ -51,6 +51,7 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   │   ├── NavbarHeader.tsx   # <NavbarHeader /> + <NavLinks /> (also used by Footer)
 │   │   └── Footer.tsx         # <Footer />
 │   ├── ui/                    # Generic components: Button, Card, Input, Badge
+│   │   └── 3d-card-carousel.tsx
 │   └── sections/              # Page sections, one folder per page
 │       ├── home/              # Sections for routes/index.tsx
 │       │   └── Hero.tsx
@@ -59,17 +60,20 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │       │   ├── Structure.tsx  # BPH + division sections; "lihat proker mereka" links to /about/$slug
 │       │   └── Proker.tsx     # Proker page for one division (accordion + members)
 │       ├── events/            # Sections for routes/events.tsx
-│       │   └── Intro.tsx
+│       │   ├── Intro.tsx
+│       │   └── EventCarousel.tsx
 │       └── contact/           # Sections for routes/contact.tsx
 │           └── Intro.tsx
 │
 ├── data/                      # Content and static data (kept out of components)
 │   ├── about.ts               # BPH + divisions (id = slug) behind /about/<slug>, with per-division programs
 │   ├── divisions.ts           # Legacy division list, not routed (owned by the HD-25 task)
+│   ├── events.ts              # Event list, statuses, and status helpers
+│   ├── eventsPage.ts          # Copy for the /events page
 │   └── nav.ts                 # NavItem type + the four navbar/footer links
 │
 ├── hooks/                     # Custom React hooks shared across pages
-├── lib/                       # Pure utility functions (date formatting, slugs, etc.)
+├── lib/                       # Pure utility functions (formatEventDate, calendar, cn)
 ├── public/                    # Static assets (images, favicon, robots.txt)
 │
 ├── router.tsx                 # Router setup and createRouter types
@@ -290,8 +294,8 @@ describe('nav', () => {
 })
 ```
 
-- No linter and no component-rendering tests yet. Add `@happy-dom/global-registrator` only when the first real
-  component test is written — plain `bun test` covers pure logic and data without it.
+- Component and interaction tests run on `@happy-dom/global-registrator` with `react-dom/client` and `act` —
+  no testing library. Register the DOM before importing `react-dom/client` (dynamic import after registration).
 
 ---
 

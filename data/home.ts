@@ -1,3 +1,6 @@
+import { formatEventDate } from '../lib/formatEventDate'
+import { eventStatusLabels, events as eventItems } from './events'
+
 export type HomeStat = {
   value: string
   label: string
@@ -156,7 +159,22 @@ export type HomeEvent = {
   linkLabel: string
 }
 
-export const events: HomeEvent[] = []
+export const events: HomeEvent[] = eventItems.map((event) => ({
+  date: event.date,
+  image: event.image,
+  badge: eventStatusLabels[event.status],
+  title: event.title,
+  department: event.category,
+  teamLabel: 'Penyelenggara',
+  team: [],
+  extraMembers: '',
+  meta: [
+    { icon: '/images/home/tl-date.svg', text: formatEventDate(event.date).full },
+    { icon: '/images/home/tl-place.svg', text: event.location },
+    { icon: '/images/home/tl-desc.svg', text: event.summary },
+  ],
+  linkLabel: 'lihat selengkapnya',
+}))
 
 export const news: HomeNews[] = [
   {
