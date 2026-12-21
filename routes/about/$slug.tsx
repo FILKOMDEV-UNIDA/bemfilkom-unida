@@ -1,6 +1,6 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { BPH, DIVISIONS } from '../../data/about'
-import { Proker } from '../../components/sections/about/Proker'
+import { Proker } from '../../components/proker/Proker'
 
 export const Route = createFileRoute('/about/$slug')({
   component: DivisionProker,

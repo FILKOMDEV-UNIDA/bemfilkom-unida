@@ -1,7 +1,6 @@
 export type EventStatus = 'upcoming' | 'planned' | 'completed'
 
 export type Event = {
-  slug: string
   title: string
   category: string
   status: EventStatus
@@ -10,7 +9,6 @@ export type Event = {
   summary: string
   code: string
   image: string
-  video?: string
 }
 
 export const eventStatusLabels: Record<EventStatus, string> = {
@@ -23,64 +21,124 @@ export const eventStatuses: EventStatus[] = ['upcoming', 'planned', 'completed']
 
 export const events: Event[] = [
   {
-    slug: 'webinar-teknologi',
-    title: 'Webinar Teknologi: AI untuk Mahasiswa',
-    category: 'Webinar',
+    title: 'Musik Akustik Sunset',
+    category: 'Musik',
     status: 'upcoming',
-    date: '2026-12-27',
-    location: 'Zoom Meeting',
-    summary:
-      'Sesi daring tentang pemanfaatan kecerdasan buatan untuk perkuliahan, riset, dan portofolio mahasiswa.',
-    code: 'EVT-26-012',
-    image: '/events/webinar-teknologi.jpg',
+    date: '2026-12-10',
+    location: 'Taman Unida, Bogor',
+    summary: 'Nikmati musik akustik sambil menyaksikan matahari terbenam.',
+    code: 'EVT-26-010',
+    image: '/events/musik-akustik-sunset.webp',
   },
   {
-    slug: 'workshop-linkedin-karier',
-    title: 'Workshop LinkedIn & Karier',
-    category: 'Workshop',
+    title: 'Fotografi Lanskap Pagi',
+    category: 'Fotografi',
     status: 'upcoming',
     date: '2027-01-17',
-    location: 'Gedung FILKOM, Unida',
-    summary:
-      'Pelatihan menyusun profil LinkedIn, CV, dan strategi melamar magang bersama praktisi industri.',
+    location: 'Bukit Cikeruh, Bogor',
+    summary: 'Belajar memotret lanskap saat cahaya pagi mulai muncul.',
     code: 'EVT-27-001',
-    image: '/events/workshop-linkedin-karier.jpg',
+    image: '/events/fotografi-lanskap-pagi.webp',
   },
   {
-    slug: 'akademika',
-    title: 'Akademika: Pekan Pengembangan Diri',
-    category: 'Akademik',
-    status: 'planned',
-    date: '2027-02-21',
-    location: 'Aula Unida, Bogor',
-    summary:
-      'Rangkaian kelas dan mentoring untuk membantu mahasiswa menyiapkan semester, tugas akhir, dan organisasi.',
+    title: 'Jelajah Jalur Bukit',
+    category: 'Alam',
+    status: 'upcoming',
+    date: '2027-02-24',
+    location: 'Jalur Bukit Cikeruh, Bogor',
+    summary: 'Jelajahi jalur bukit sambil mengenali tanaman di sekitarnya.',
     code: 'EVT-27-002',
-    image: '/events/akademika.jpg',
+    image: '/events/jelajah-jalur-bukit.webp',
   },
   {
-    slug: 'open-karir',
-    title: 'Open Karir: Campus Hiring Day',
-    category: 'Karier',
-    status: 'planned',
-    date: '2027-03-14',
-    location: 'Gedung FILKOM, Unida',
-    summary:
-      'Pertemuan langsung mahasiswa dengan perusahaan teknologi, alumni, dan mitra rekrutmen.',
+    title: 'Nonton Film di Bawah Bintang',
+    category: 'Film',
+    status: 'upcoming',
+    date: '2027-03-08',
+    location: 'Lapangan Unida, Bogor',
+    summary: 'Tonton film pendek dan diskusikan ceritanya di bawah bintang.',
     code: 'EVT-27-003',
-    image: '/events/open-karir.jpg',
+    image: '/events/nonton-film-bintang.webp',
   },
   {
-    slug: 'filkom-fest',
-    title: 'FILKOM Fest 2026',
-    category: 'Festival',
-    status: 'completed',
-    date: '2026-11-15',
-    location: 'Lapangan Unida',
-    summary:
-      'Perayaan tahunan fakultas berisi kompetisi, pameran karya mahasiswa, dan panggung seni.',
-    code: 'EVT-26-011',
-    image: '/events/filkom-fest.jpg',
+    title: 'Lukis Cat Air di Alam Terbuka',
+    category: 'Seni',
+    status: 'planned',
+    date: '2027-04-12',
+    location: 'Taman FILKOM, Unida',
+    summary: 'Lukis pemandangan dengan cat air di ruang terbuka.',
+    code: 'EVT-27-004',
+    image: '/events/lukis-cat-air.webp',
+  },
+  {
+    title: 'Seduh Kopi Lokal',
+    category: 'Kuliner',
+    status: 'planned',
+    date: '2027-05-21',
+    location: 'Kedai Kopi Lokal, Bogor',
+    summary: 'Cicipi kopi lokal dan pelajari cara menyeduhnya.',
+    code: 'EVT-27-005',
+    image: '/events/seduh-kopi-lokal.webp',
+  },
+  {
+    title: 'Piknik Bekal Bersama',
+    category: 'Sosial',
+    status: 'planned',
+    date: '2027-06-06',
+    location: 'Padang Rumput Unida, Bogor',
+    summary: 'Bawa bekal favorit dan makan siang bersama di padang rumput.',
+    code: 'EVT-27-006',
+    image: '/events/piknik-bekal-bersama.webp',
+  },
+  {
+    title: 'Keramik Tanah Liat',
+    category: 'Kerajinan',
+    status: 'planned',
+    date: '2027-07-19',
+    location: 'Studio Keramik FILKOM, Unida',
+    summary: 'Coba membentuk mangkuk kecil dari tanah liat.',
+    code: 'EVT-27-007',
+    image: '/events/keramik-tanah-liat.webp',
+  },
+  {
+    title: 'Yoga Pagi',
+    category: 'Kesehatan',
+    status: 'planned',
+    date: '2027-08-27',
+    location: 'Lapangan Unida, Bogor',
+    summary: 'Mulai pagi dengan yoga dan latihan napas di alam terbuka.',
+    code: 'EVT-27-008',
+    image: '/events/yoga-pagi.webp',
+  },
+  {
+    title: 'Tukar Buku',
+    category: 'Literasi',
+    status: 'planned',
+    date: '2027-09-14',
+    location: 'Perpustakaan Unida, Bogor',
+    summary: 'Tukar buku bacaan dan ceritakan bagian yang paling berkesan.',
+    code: 'EVT-27-009',
+    image: '/events/tukar-buku.webp',
+  },
+  {
+    title: 'Bazar Kreator Lokal',
+    category: 'Bazar',
+    status: 'planned',
+    date: '2027-10-23',
+    location: 'Selasar FILKOM, Unida',
+    summary: 'Temukan kerajinan dan camilan buatan kreator lokal.',
+    code: 'EVT-27-010',
+    image: '/events/bazar-kreator-lokal.webp',
+  },
+  {
+    title: 'Pengamatan Bintang',
+    category: 'Astronomi',
+    status: 'planned',
+    date: '2027-11-30',
+    location: 'Observatorium Unida, Bogor',
+    summary: 'Amati langit malam dan belajar mengenali rasi bintang.',
+    code: 'EVT-27-011',
+    image: '/events/pengamatan-bintang.webp',
   },
 ]
 
@@ -100,8 +158,4 @@ export function getPlannedEvents(list: Event[] = events) {
 
 export function getCompletedEvents(list: Event[] = events) {
   return getEventsByStatus('completed', list).reverse()
-}
-
-export function getEventBySlug(slug: string, list: Event[] = events) {
-  return list.find((event) => event.slug === slug)
 }

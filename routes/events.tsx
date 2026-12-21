@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { EventCarousel } from '../components/sections/events/EventCarousel'
+import { EventList } from '../components/sections/events/EventList'
+import { Intro } from '../components/sections/events/Intro'
 import { eventsPageCopy } from '../data/eventsPage'
 
 export const Route = createFileRoute('/events')({
@@ -15,5 +16,10 @@ export const Route = createFileRoute('/events')({
 })
 
 function Events() {
-  return <EventCarousel />
+  return (
+    <>
+      <Intro />
+      <EventList />
+    </>
+  )
 }

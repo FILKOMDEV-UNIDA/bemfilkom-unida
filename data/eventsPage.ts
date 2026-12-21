@@ -8,34 +8,17 @@ export const eventsPageCopy = {
     title: 'Events',
     description: 'Cek jadwal kegiatan, workshop, sampai proker terbaru BEM FILKOM di sini.',
   },
-  filters: {
-    all: 'Semua',
-    groupLabel: 'Navigasi acara',
-  },
   upcoming: {
     title: 'Event Mendatang',
-    description: 'Pilih kategori acara yang mau kamu cek.',
-    countSuffix: 'acara',
   },
   planned: {
     titleLead: 'Event yang',
     titleAccent: 'kami rencanakan.',
-    description: 'Lagi disiapin pengurus. Pantau terus info tanggal dan pendaftarannya.',
   },
-  hint: 'Scroll, geser kartu, atau pakai tombol panah buat lihat acara lain.',
-  controls: {
-    previous: 'Acara sebelumnya',
-    next: 'Acara berikutnya',
-  },
-  carousel: {
-    label: 'Kartu acara BEM FILKOM',
-    backLabel: 'Acara',
-    announce: (index: number, total: number, title: string, status: string) =>
-      `Kartu ${index + 1} dari ${total}: ${title}, status ${status}`,
+  card: {
     openDetail: (title: string) => `Lihat detail ${title}`,
   },
   detail: {
-    heading: 'Detail Acara',
     close: 'Tutup detail acara',
     date: 'Tanggal',
     location: 'Lokasi',

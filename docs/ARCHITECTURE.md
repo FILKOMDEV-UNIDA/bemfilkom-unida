@@ -43,7 +43,7 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   ├── about/
 │   │   ├── index.tsx          # /about     About (Hero + Structure)
 │   │   └── $slug.tsx          # /about/<slug>  Division proker page, no nav entry
-│   ├── events.tsx             # /events    Event
+│   ├── events.tsx             # /events    Event gallery
 │   └── contact.tsx            # /contact   Contact
 │
 ├── components/                # Reusable React components
@@ -51,17 +51,22 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   │   ├── NavbarHeader.tsx   # <NavbarHeader /> + <NavLinks /> (also used by Footer)
 │   │   └── Footer.tsx         # <Footer />
 │   ├── ui/                    # Generic components: Button, Card, Input, Badge
-│   │   └── 3d-card-carousel.tsx
+│   │   ├── resizable-navbar.tsx
+│   │   └── background-cubes-grid.tsx
+│   ├── proker/
+│   │   └── Proker.tsx         # Shared division proker view (accordion + members), used on /about/$slug
+│   ├── MemberCard.tsx         # Shared member card, used by Proker and About Structure
 │   └── sections/              # Page sections, one folder per page
 │       ├── home/              # Sections for routes/index.tsx
 │       │   └── Hero.tsx
 │       ├── about/             # Sections for routes/about/index.tsx and routes/about/$slug.tsx
 │       │   ├── Hero.tsx
-│       │   ├── Structure.tsx  # BPH + division sections; "lihat proker mereka" links to /about/$slug
-│       │   └── Proker.tsx     # Proker page for one division (accordion + members)
+│       │   └── Structure.tsx  # BPH + division sections; "lihat proker mereka" links to /about/$slug
 │       ├── events/            # Sections for routes/events.tsx
-│       │   ├── Intro.tsx
-│       │   └── EventCarousel.tsx
+│       │   ├── Intro.tsx      # "Events." hero
+│       │   ├── EventList.tsx  # Upcoming + planned card grids, dialog state
+│       │   ├── EventCard.tsx  # Event card with arrow trigger
+│       │   └── EventDetailDialog.tsx
 │       └── contact/           # Sections for routes/contact.tsx
 │           └── Intro.tsx
 │
@@ -177,7 +182,7 @@ Files in `routes/` become URLs automatically:
 | `routes/about.tsx` | `/about` layout (`<Outlet />`) |
 | `routes/about/index.tsx` | `/about` |
 | `routes/about/$slug.tsx` | `/about/human-resource` — one file for every division's proker page, slug comes from `data/about.ts` |
-| `routes/events.tsx` | `/events` |
+| `routes/events.tsx` | `/events` — Event gallery (hero + upcoming/planned cards) |
 | `routes/contact.tsx` | `/contact` |
 
 Static segments (no `$`) win over dynamic ones (`$slug`). Always navigate with the `Link` component, **never**
@@ -201,7 +206,7 @@ export type Division = { id: string, titleLines: string[], description: string, 
 
 `components/sections/about/Structure.tsx` links every section to `<Link to="/about/$slug" params={{ slug: division.id }} />`;
 `routes/about/$slug.tsx` looks the slug up in `[BPH, ...DIVISIONS]` and renders
-`components/sections/about/Proker.tsx`. Adding, renaming or removing a division is then a `data/about.ts` edit —
+`components/proker/Proker.tsx`. Adding, renaming or removing a division is then a `data/about.ts` edit —
 no new file, no `routeTree.gen.ts` regeneration. An unknown slug renders the "not found" branch instead of
 crashing. Filling in another division's proker list is also just `programs` data — divisions without programs
 render the hero and members sections only.

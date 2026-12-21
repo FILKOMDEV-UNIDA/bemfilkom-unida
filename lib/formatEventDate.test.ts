@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { formatEventDate } from './formatEventDate'
+import { formatEventCardDate, formatEventDate } from './formatEventDate'
 
 describe('formatEventDate', () => {
   test('formats ISO dates with Indonesian month abbreviations', () => {
@@ -21,6 +21,33 @@ describe('formatEventDate', () => {
       month: '---',
       year: '',
       full: 'not-a-date',
+    })
+  })
+})
+
+describe('formatEventCardDate', () => {
+  test('keeps a two-digit day and stacks the month into three lines', () => {
+    expect(formatEventCardDate('2026-12-10')).toEqual({
+      day: '10',
+      monthLines: ['des', 'em', 'ber'],
+    })
+    expect(formatEventCardDate('2027-03-08')).toEqual({
+      day: '08',
+      monthLines: ['ma', 'ret'],
+    })
+  })
+
+  test('uses a single line for short month names', () => {
+    expect(formatEventCardDate('2027-05-21')).toEqual({
+      day: '21',
+      monthLines: ['mei'],
+    })
+  })
+
+  test('falls back for invalid input', () => {
+    expect(formatEventCardDate('not-a-date')).toEqual({
+      day: '--',
+      monthLines: ['---'],
     })
   })
 })
