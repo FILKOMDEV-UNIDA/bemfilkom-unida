@@ -97,7 +97,7 @@ export function EventCarousel() {
   const selectedEvent = selectedIndex === null ? null : events[selectedIndex]
 
   return (
-    <section className="relative overflow-clip pb-10 pt-16 sm:pt-20 lg:pt-24">
+    <section className="relative overflow-x-clip pb-24 pt-16 sm:pt-20 lg:pt-24">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/3 h-[720px] w-[1100px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(47,197,224,0.12),transparent)]"
