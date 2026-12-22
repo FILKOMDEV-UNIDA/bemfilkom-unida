@@ -43,7 +43,11 @@ conventions, routing, and runtime behaviour. This file is only the short list of
 - Styles are Tailwind utility classes in `className`. No new CSS files.
 - Adding a route file: the dev server regenerates the route tree. `bun run generate-routes` if it did not.
 - Tests live next to the code they cover as `*.test.ts` and run on Bun's built-in runner (`bun test`) —
-  no test framework dependency. Test behaviour, not markup.
+  no test framework dependency. Test behaviour, not markup. Update tests when changing dates, counts, or copy.
+- Organisation data lives in `data/about.ts` (source of truth). Events derive from it in `data/events.ts`;
+  keep `eventMeta` dates/codes in sync. Event cards show `brief`; full details live in `EventDetailDialog`.
+- Event card dates use stacked month lines from `lib/formatEventDate.ts`; status labels live in
+  `data/eventsPage.ts` (`Belum Dimulai` → `planned`, `Sedang Berjalan` → `upcoming`, `Selesai` → `completed`).
 
 ## Verify before claiming done
 
@@ -51,7 +55,7 @@ conventions, routing, and runtime behaviour. This file is only the short list of
 bunx tsc --noEmit && bun test && bun run build
 ```
 
-All three must pass. There is no linter and no test suite in this repo yet.
+All three must pass. There is no linter; tests use Bun's built-in runner and live next to the code.
 
 ## Stack references (only when needed)
 

@@ -144,7 +144,7 @@ export function ContactForm() {
         </div>
         <button
           type="submit"
-          className="mt-8 inline-flex w-full items-center justify-center gap-4 rounded-full bg-ocean py-2.5 pl-8 pr-3 font-sans text-base font-semibold tracking-[0.02em] text-white inset-ring-1 inset-ring-white/15 transition-colors hover:bg-[#1a7a9e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto sm:justify-start"
+          className="mt-8 inline-flex w-full items-center justify-center gap-4 rounded-full bg-ocean py-2.5 pl-8 pr-3 font-sans text-base font-semibold tracking-[0.02em] text-[#ffffff] inset-ring-1 inset-ring-white/15 transition-colors hover:bg-[#1a7a9e] hover:text-[#ffffff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-offset-2 focus-visible:ring-offset-midnight sm:w-auto sm:justify-start"
         >
           {contactForm.submitLabel}
           <img

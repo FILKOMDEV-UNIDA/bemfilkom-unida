@@ -7,20 +7,31 @@ const sections = [BPH, ...DIVISIONS]
 const members = sections.flatMap((section) => section.members)
 
 describe('about data', () => {
-  test('section order matches the design', () => {
+  test('section order matches the raw data', () => {
     expect(sections.map((section) => section.id)).toEqual([
       'bph',
       'human-resource',
-      'student-association',
       'media-information',
       'public-relations',
+      'student-society',
     ])
   })
 
   test('member counts per section', () => {
-    expect(sections.map((section) => section.members.length)).toEqual([5, 6, 15, 7, 7])
-    expect(members).toHaveLength(40)
-    expect(new Set(members.map((member) => member.image)).size).toBe(40)
+    expect(sections.map((section) => section.members.length)).toEqual([5, 6, 7, 6, 14])
+    expect(members).toHaveLength(38)
+    expect(new Set(members.map((member) => member.name)).size).toBe(38)
+  })
+
+  test('every section has programs with target, time, and status', () => {
+    for (const section of sections) {
+      expect(section.programs.length).toBeGreaterThan(0)
+      for (const program of section.programs) {
+        expect(program.target?.trim().length).toBeGreaterThan(0)
+        expect(program.time?.trim().length).toBeGreaterThan(0)
+        expect(['Belum Dimulai', 'Sedang Berjalan', 'Selesai']).toContain(program.status ?? '')
+      }
+    }
   })
 
   test('ids are url safe slugs for /about/$slug', () => {
@@ -36,7 +47,7 @@ describe('about data', () => {
       'Open Karir',
       'Anti Limit',
       'Hello World',
-      'Academica',
+      'Akademika',
     ])
     expect(hr?.programs[0].background?.trim().length).toBeGreaterThan(0)
     expect(hr?.programs[0].goals).toHaveLength(3)

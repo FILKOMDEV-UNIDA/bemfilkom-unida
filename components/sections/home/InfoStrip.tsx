@@ -17,7 +17,7 @@ export function InfoStrip() {
                   key={area.label}
                   className="flex shrink-0 items-center gap-4 pr-16"
                 >
-                  {area.icon && <img src={area.icon} alt="" className="h-9 w-auto xl:h-11" />}
+                  {area.icon && <img src={area.icon} alt="" className="h-9 w-auto invert dark:invert-0 xl:h-11" />}
 
                   <p className="whitespace-nowrap font-display text-[24px] font-medium md:text-[26px] xl:text-[28px]">
                     {area.label}

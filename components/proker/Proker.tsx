@@ -8,7 +8,7 @@ const trackClass =
   'px-[max(1.5rem,calc((100%-1320px)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
 const trimText = '[text-box:trim-both_cap_alphabetic]'
 const glowClass =
-  'relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)]'
+  'relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,rgba(14,116,144,0.14),rgba(14,116,144,0.05)_45%,transparent_75%)] dark:before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)]'
 
 function titleLines(division: Division) {
   return ['Proker', ...division.titleLines]
@@ -25,7 +25,14 @@ function ProgramCard({
 }) {
   const buttonId = `proker-${program.title.toLowerCase().replace(/\s+/g, '-')}-button`
   const bodyId = `proker-${program.title.toLowerCase().replace(/\s+/g, '-')}-body`
-  const hasDetail = Boolean(program.description || program.background || program.goals?.length)
+  const hasDetail = Boolean(
+    program.description ||
+      program.target ||
+      program.time ||
+      program.status ||
+      program.background ||
+      program.goals?.length,
+  )
 
   return (
     <article className={glowClass}>
@@ -62,6 +69,40 @@ function ProgramCard({
             >
               {program.description}
             </p>
+          )}
+          {(program.target || program.time || program.status) && (
+            <dl className="mt-7 grid gap-x-8 gap-y-4 sm:grid-cols-3">
+              {program.target && (
+                <div>
+                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                    Sasaran
+                  </dt>
+                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                    {program.target}
+                  </dd>
+                </div>
+              )}
+              {program.time && (
+                <div>
+                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                    Waktu
+                  </dt>
+                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                    {program.time}
+                  </dd>
+                </div>
+              )}
+              {program.status && (
+                <div>
+                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                    Status
+                  </dt>
+                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                    {program.status}
+                  </dd>
+                </div>
+              )}
+            </dl>
           )}
           {program.background && (
             <>
@@ -163,7 +204,7 @@ export function Proker({ division }: { division: Division }) {
               type="button"
               aria-label={`Geser anggota ${title} ke kiri`}
               onClick={() => scrollByCard(-1)}
-              className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-white focus-visible:ring-2 focus-visible:ring-aqua lg:size-[60px]"
+              className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-[#ffffff] focus-visible:ring-2 focus-visible:ring-aqua lg:size-[60px]"
             >
               <ChevronRightIcon className="h-[18px] w-[10px] -scale-x-100 lg:h-[23px] lg:w-3" />
             </button>
@@ -171,7 +212,7 @@ export function Proker({ division }: { division: Division }) {
               type="button"
               aria-label={`Geser anggota ${title} ke kanan`}
               onClick={() => scrollByCard(1)}
-              className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-white focus-visible:ring-2 focus-visible:ring-aqua lg:size-[60px]"
+              className="flex size-[46px] items-center justify-center rounded-full bg-midnight text-fog transition-colors hover:bg-[#1a7a9e] hover:text-[#ffffff] focus-visible:ring-2 focus-visible:ring-aqua lg:size-[60px]"
             >
               <ChevronRightIcon className="h-[18px] w-[10px] lg:h-[23px] lg:w-3" />
             </button>

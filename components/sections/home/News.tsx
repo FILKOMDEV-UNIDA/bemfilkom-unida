@@ -15,11 +15,7 @@ export function News() {
             >
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{
-                  backgroundImage:
-                    'radial-gradient(115% 65% at 50% 108%, #094d66 0%, rgba(6,46,74,0.5) 45%, rgba(4,13,33,0) 78%)',
-                }}
+                className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(115%_65%_at_50%_108%,rgba(14,116,144,0.14)_0%,rgba(14,116,144,0.06)_45%,transparent_78%)] dark:bg-[radial-gradient(115%_65%_at_50%_108%,#094d66_0%,rgba(6,46,74,0.5)_45%,rgba(4,13,33,0)_78%)]"
               />
               <div className="relative z-10 flex items-start justify-between">
                 <img src="/images/home/news-icon.svg" alt="" aria-hidden className="size-12" />

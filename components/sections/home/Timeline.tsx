@@ -126,14 +126,6 @@ export function Timeline() {
             {panelEvent ? (
               <div className="flex h-full flex-col justify-between gap-10">
                 <div className="flex flex-col gap-6">
-                  {panelEvent.image && (
-                    <img
-                      src={panelEvent.image}
-                      alt=""
-                      aria-hidden
-                      className="h-[180px] w-full rounded-[18px] object-cover"
-                    />
-                  )}
                   <p className="w-fit rounded-full border-[1.5px] border-aqua-deep px-[15px] py-2 text-sm font-semibold text-aqua-soft">
                     {panelEvent.badge}
                   </p>
