@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import type { Division, Program } from '../../../data/about'
-import { ChevronRightIcon } from '../../icons'
-import { MemberCard } from './Structure'
+import type { Division, Program } from '../../data/about'
+import { MemberCard } from '../MemberCard'
+import { ChevronRightIcon } from '../icons'
 
 const wrapClass = 'mx-auto w-[min(1320px,100%-3rem)]'
 const trackClass =
@@ -11,10 +11,7 @@ const glowClass =
   'relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)]'
 
 function titleLines(division: Division) {
-  if (division.titleLines.length > 1) {
-    return [`Proker ${division.titleLines[0]}`, ...division.titleLines.slice(1)]
-  }
-  return ['Proker', division.titleLines[0]]
+  return ['Proker', ...division.titleLines]
 }
 
 function ProgramCard({

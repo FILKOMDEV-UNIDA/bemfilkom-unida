@@ -145,23 +145,25 @@ export function Timeline() {
                       {panelEvent.department}
                     </p>
                   </div>
-                  <div className="flex flex-col gap-5">
-                    <p className="text-xl font-bold">{panelEvent.teamLabel}</p>
-                    <div className="flex -space-x-[9px]">
-                      {panelEvent.team.map((avatar) => (
-                        <img
-                          key={avatar}
-                          src={avatar}
-                          alt=""
-                          aria-hidden
-                          className="size-[52px] rounded-full border-2 border-night object-cover"
-                        />
-                      ))}
-                      <p className="flex size-[52px] items-center justify-center rounded-full border-2 border-night bg-deep text-base font-semibold">
-                        {panelEvent.extraMembers}
-                      </p>
+                  {panelEvent.team.length > 0 && (
+                    <div className="flex flex-col gap-5">
+                      <p className="text-xl font-bold">{panelEvent.teamLabel}</p>
+                      <div className="flex -space-x-[9px]">
+                        {panelEvent.team.map((avatar) => (
+                          <img
+                            key={avatar}
+                            src={avatar}
+                            alt=""
+                            aria-hidden
+                            className="size-[52px] rounded-full border-2 border-night object-cover"
+                          />
+                        ))}
+                        <p className="flex size-[52px] items-center justify-center rounded-full border-2 border-night bg-deep text-base font-semibold">
+                          {panelEvent.extraMembers}
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  )}
                   <ul className="mt-10 flex flex-col gap-[26px] text-xl font-medium text-silver">
                     {panelEvent.meta.map((item, index) => (
                       <li key={item.text} className="flex items-center gap-[10px]">
