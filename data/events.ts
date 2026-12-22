@@ -1,3 +1,5 @@
+import { BPH, DIVISIONS } from './about'
+
 export type EventStatus = 'upcoming' | 'planned' | 'completed'
 
 export type Event = {
@@ -5,142 +7,181 @@ export type Event = {
   category: string
   status: EventStatus
   date: string
-  location: string
+  time: string
+  target: string
+  brief: string
   summary: string
   code: string
   image: string
 }
 
 export const eventStatusLabels: Record<EventStatus, string> = {
-  upcoming: 'Mendatang',
-  planned: 'Direncanakan',
+  upcoming: 'Sedang Berjalan',
+  planned: 'Belum Dimulai',
   completed: 'Selesai',
 }
 
 export const eventStatuses: EventStatus[] = ['upcoming', 'planned', 'completed']
 
-export const events: Event[] = [
-  {
-    title: 'Musik Akustik Sunset',
-    category: 'Musik',
-    status: 'upcoming',
-    date: '2026-12-10',
-    location: 'Taman Unida, Bogor',
-    summary: 'Nikmati musik akustik sambil menyaksikan matahari terbenam.',
-    code: 'EVT-26-010',
-    image: '/events/musik-akustik-sunset.webp',
-  },
-  {
-    title: 'Fotografi Lanskap Pagi',
-    category: 'Fotografi',
-    status: 'upcoming',
-    date: '2027-01-17',
-    location: 'Bukit Cikeruh, Bogor',
-    summary: 'Belajar memotret lanskap saat cahaya pagi mulai muncul.',
-    code: 'EVT-27-001',
-    image: '/events/fotografi-lanskap-pagi.webp',
-  },
-  {
-    title: 'Jelajah Jalur Bukit',
-    category: 'Alam',
-    status: 'upcoming',
-    date: '2027-02-24',
-    location: 'Jalur Bukit Cikeruh, Bogor',
-    summary: 'Jelajahi jalur bukit sambil mengenali tanaman di sekitarnya.',
-    code: 'EVT-27-002',
-    image: '/events/jelajah-jalur-bukit.webp',
-  },
-  {
-    title: 'Nonton Film di Bawah Bintang',
-    category: 'Film',
-    status: 'upcoming',
-    date: '2027-03-08',
-    location: 'Lapangan Unida, Bogor',
-    summary: 'Tonton film pendek dan diskusikan ceritanya di bawah bintang.',
-    code: 'EVT-27-003',
-    image: '/events/nonton-film-bintang.webp',
-  },
-  {
-    title: 'Lukis Cat Air di Alam Terbuka',
-    category: 'Seni',
-    status: 'planned',
-    date: '2027-04-12',
-    location: 'Taman FILKOM, Unida',
-    summary: 'Lukis pemandangan dengan cat air di ruang terbuka.',
-    code: 'EVT-27-004',
-    image: '/events/lukis-cat-air.webp',
-  },
-  {
-    title: 'Seduh Kopi Lokal',
-    category: 'Kuliner',
-    status: 'planned',
-    date: '2027-05-21',
-    location: 'Kedai Kopi Lokal, Bogor',
-    summary: 'Cicipi kopi lokal dan pelajari cara menyeduhnya.',
-    code: 'EVT-27-005',
-    image: '/events/seduh-kopi-lokal.webp',
-  },
-  {
-    title: 'Piknik Bekal Bersama',
-    category: 'Sosial',
-    status: 'planned',
-    date: '2027-06-06',
-    location: 'Padang Rumput Unida, Bogor',
-    summary: 'Bawa bekal favorit dan makan siang bersama di padang rumput.',
-    code: 'EVT-27-006',
-    image: '/events/piknik-bekal-bersama.webp',
-  },
-  {
-    title: 'Keramik Tanah Liat',
-    category: 'Kerajinan',
-    status: 'planned',
-    date: '2027-07-19',
-    location: 'Studio Keramik FILKOM, Unida',
-    summary: 'Coba membentuk mangkuk kecil dari tanah liat.',
-    code: 'EVT-27-007',
-    image: '/events/keramik-tanah-liat.webp',
-  },
-  {
-    title: 'Yoga Pagi',
-    category: 'Kesehatan',
-    status: 'planned',
-    date: '2027-08-27',
-    location: 'Lapangan Unida, Bogor',
-    summary: 'Mulai pagi dengan yoga dan latihan napas di alam terbuka.',
-    code: 'EVT-27-008',
-    image: '/events/yoga-pagi.webp',
-  },
-  {
-    title: 'Tukar Buku',
-    category: 'Literasi',
-    status: 'planned',
-    date: '2027-09-14',
-    location: 'Perpustakaan Unida, Bogor',
-    summary: 'Tukar buku bacaan dan ceritakan bagian yang paling berkesan.',
-    code: 'EVT-27-009',
-    image: '/events/tukar-buku.webp',
-  },
-  {
-    title: 'Bazar Kreator Lokal',
-    category: 'Bazar',
-    status: 'planned',
-    date: '2027-10-23',
-    location: 'Selasar FILKOM, Unida',
-    summary: 'Temukan kerajinan dan camilan buatan kreator lokal.',
-    code: 'EVT-27-010',
+const statusByProgramStatus: Record<string, EventStatus> = {
+  'Belum Dimulai': 'planned',
+  'Sedang Berjalan': 'upcoming',
+  Selesai: 'completed',
+}
+
+const eventMeta: Record<string, { date: string; code: string; image: string }> = {
+  'Pembuatan PDH FILKOM': {
+    date: '2026-10-15',
+    code: 'PRG-BPH-01',
     image: '/events/bazar-kreator-lokal.webp',
   },
-  {
-    title: 'Pengamatan Bintang',
-    category: 'Astronomi',
-    status: 'planned',
-    date: '2027-11-30',
-    location: 'Observatorium Unida, Bogor',
-    summary: 'Amati langit malam dan belajar mengenali rasi bintang.',
-    code: 'EVT-27-011',
+  LDKM: {
+    date: '2027-02-02',
+    code: 'PRG-BPH-02',
+    image: '/events/jelajah-jalur-bukit.webp',
+  },
+  'IT Talent Competition': {
+    date: '2027-04-10',
+    code: 'PRG-BPH-03',
+    image: '/events/lukis-cat-air.webp',
+  },
+  'Studi Banding': {
+    date: '2027-02-15',
+    code: 'PRG-BPH-04',
+    image: '/events/fotografi-lanskap-pagi.webp',
+  },
+  'Open Karir': {
+    date: '2026-09-15',
+    code: 'PRG-HR-01',
+    image: '/events/seduh-kopi-lokal.webp',
+  },
+  'Anti Limit': {
+    date: '2026-10-01',
+    code: 'PRG-HR-02',
+    image: '/events/tukar-buku.webp',
+  },
+  'Hello World': {
+    date: '2027-02-08',
+    code: 'PRG-HR-03',
+    image: '/events/nonton-film-bintang.webp',
+  },
+  Akademika: {
+    date: '2026-09-01',
+    code: 'PRG-HR-04',
     image: '/events/pengamatan-bintang.webp',
   },
-]
+  'Dokumentasi Kegiatan BEM': {
+    date: '2026-09-05',
+    code: 'PRG-MED-01',
+    image: '/events/fotografi-lanskap-pagi.webp',
+  },
+  'Konten Grafis Media Sosial': {
+    date: '2026-09-12',
+    code: 'PRG-MED-02',
+    image: '/events/lukis-cat-air.webp',
+  },
+  'Konten Video Media Sosial': {
+    date: '2026-09-19',
+    code: 'PRG-MED-03',
+    image: '/events/nonton-film-bintang.webp',
+  },
+  'Konten Grafis Mading': {
+    date: '2026-09-26',
+    code: 'PRG-MED-04',
+    image: '/events/keramik-tanah-liat.webp',
+  },
+  Relation: {
+    date: '2026-09-10',
+    code: 'PRG-PR-01',
+    image: '/events/musik-akustik-sunset.webp',
+  },
+  'Information Center': {
+    date: '2026-09-17',
+    code: 'PRG-PR-02',
+    image: '/events/tukar-buku.webp',
+  },
+  Partnership: {
+    date: '2026-09-24',
+    code: 'PRG-PR-03',
+    image: '/events/bazar-kreator-lokal.webp',
+  },
+  'Sharing Session': {
+    date: '2027-03-20',
+    code: 'PRG-PR-04',
+    image: '/events/seduh-kopi-lokal.webp',
+  },
+  'FILKOM Berbagi': {
+    date: '2027-03-21',
+    code: 'PRG-PR-05',
+    image: '/events/piknik-bekal-bersama.webp',
+  },
+  Kaderisasi: {
+    date: '2027-01-08',
+    code: 'PRG-SS-01',
+    image: '/events/jelajah-jalur-bukit.webp',
+  },
+  'Turnamen FILKOM': {
+    date: '2027-02-15',
+    code: 'PRG-SS-02',
+    image: '/events/yoga-pagi.webp',
+  },
+  'FILKOM Gathering': {
+    date: '2027-06-15',
+    code: 'PRG-SS-03',
+    image: '/events/piknik-bekal-bersama.webp',
+  },
+  'Buka Bersama Ramadhan': {
+    date: '2027-03-10',
+    code: 'PRG-SS-04',
+    image: '/events/seduh-kopi-lokal.webp',
+  },
+}
+
+const briefByProgram: Record<string, string> = {
+  'Pembuatan PDH FILKOM': 'Pengadaan pakaian dinas harian mahasiswa FILKOM.',
+  LDKM: 'Pelatihan dasar kepemimpinan mahasiswa FILKOM Angkatan 2026.',
+  'IT Talent Competition': 'Kompetisi teknologi dan ilmu komputer untuk mahasiswa dan siswa.',
+  'Studi Banding': 'Bertukar pengalaman dengan organisasi mahasiswa lain.',
+  'Open Karir': 'Edukasi LinkedIn dan foto profil profesional.',
+  'Anti Limit': 'Kolaborasi pengembangan website dan produk digital open source.',
+  'Hello World': 'Kolaborasi website antar-BEM Fakultas Universitas Djuanda.',
+  Akademika: 'Ruang belajar dan diskusi informasi akademik mahasiswa.',
+  'Dokumentasi Kegiatan BEM': 'Dokumentasi foto dan video setiap kegiatan BEM.',
+  'Konten Grafis Media Sosial': 'Desain grafis untuk informasi dan konten media sosial.',
+  'Konten Video Media Sosial': 'Konten video informatif dan kreatif untuk media sosial.',
+  'Konten Grafis Mading': 'Pengelolaan konten grafis mading FILKOM.',
+  Relation: 'Menjaga komunikasi dengan organisasi dan pihak terkait.',
+  'Information Center': 'Pusat informasi untuk anggota BEM dan mahasiswa FILKOM.',
+  Partnership: 'Membangun kerja sama dan sponsorship dengan pihak eksternal.',
+  'Sharing Session': 'Berbagi pengalaman bersama demisioner atau alumni.',
+  'FILKOM Berbagi': 'Kegiatan sosial berbagi kepada masyarakat.',
+  Kaderisasi: 'Pengembangan karakter dan kepemimpinan mahasiswa FILKOM.',
+  'Turnamen FILKOM': 'Kompetisi olahraga antarmahasiswa FILKOM.',
+  'FILKOM Gathering': 'Family gathering dan malam keakraban mahasiswa FILKOM.',
+  'Buka Bersama Ramadhan': 'Buka bersama untuk mempererat kebersamaan di FILKOM.',
+}
+
+const sections = [BPH, ...DIVISIONS]
+
+export const events: Event[] = sections.flatMap((division) => {
+  const category =
+    division.id === 'bph' ? 'BPH' : division.titleLines.join(' ').replace(/\.$/, '')
+  return division.programs.map((program) => {
+    const meta = eventMeta[program.title]
+    return {
+      title: program.title,
+      category,
+      status: statusByProgramStatus[program.status ?? ''] ?? 'planned',
+      date: meta.date,
+      time: program.time ?? '',
+      target: program.target ?? '',
+      brief: briefByProgram[program.title] ?? '',
+      summary: program.description ?? '',
+      code: meta.code,
+      image: meta.image,
+    }
+  })
+})
 
 export function getEventsByStatus(status: EventStatus, list: Event[] = events) {
   return list

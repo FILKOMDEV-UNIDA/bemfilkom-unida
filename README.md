@@ -21,6 +21,7 @@ The BEM FILKOM UNIDA website is a full-stack SSR site built with **TanStack Star
 - **SSR + file-based routing** with TanStack Start (server functions, loaders, API routes)
 - **Interactive hero** with a WebGL background cubes grid, animated navbar, and marquee info strip
 - **Typed content layer** — all copy and data live in `data/`, components stay presentational
+- **Live organisation data** — 5 divisions, 38 members, and 21 programs in `data/about.ts`; events are derived from programs in `data/events.ts`
 - **Cloudflare Workers deployment** via Nitro, with GitHub Actions CI/CD
 
 ---
@@ -43,13 +44,19 @@ bemfilkom-unida/
 ├── routes/            # File-based routes (one file per page)
 ├── components/
 │   ├── layout/        # Navbar, footer
-│   ├── sections/      # Per-page sections (home/, about/, ...)
+│   ├── sections/      # Per-page sections (home/, about/, events/, ...)
+│   ├── proker/        # Program cards used on about
+│   ├── MemberCard.tsx # Member card (role + year)
 │   └── ui/            # Reusable UI (navbar, chips, cubes grid)
-├── data/              # Static content (nav, home, divisions, ...)
-├── lib/               # Pure helpers (cn)
+├── data/              # Static content (about, events, eventsPage, home, nav, ...)
+├── lib/               # Pure helpers (cn, formatEventDate)
 ├── docs/              # Architecture notes
-└── public/            # Static assets (logo, images)
+└── public/            # Static assets (logo, about photos, event images)
 ```
+
+- `data/about.ts` is the source of truth for divisions, members, and programs.
+- `data/events.ts` derives events from `data/about.ts` (`eventMeta` holds dates, codes, and images).
+- `data/eventsPage.ts` holds the events page copy; `lib/formatEventDate.ts` formats dates for the UI.
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for folder conventions and routing rules.
 
@@ -80,6 +87,21 @@ bun run dev   # http://localhost:3000
 | `bunx tsc --noEmit` | Type check |
 
 Before pushing, run `bunx tsc --noEmit && bun test && bun run build` — all three must pass.
+
+---
+
+## For AI Agents
+
+Read this section and [`AGENTS.md`](./AGENTS.md) before editing. Key points:
+
+- **No `src/`**: source lives in the project root. Keep page routes as thin composition files; put page sections in `components/sections/<page>/`.
+- **Content lives in `data/`**: update `data/about.ts` first when organisation data changes. Events, event counts, and home stats derive from it.
+- **Conventions**: no comments in source files, all prose in English, no semicolons, 2-space indent, single quotes, Tailwind utility classes only.
+- **UI behaviour**: event cards show a short `brief`; full description and metadata appear in `EventDetailDialog`. Event dates are displayed as a large day with stacked month lines (`des` / `em` / `ber`).
+- **Status mapping**: raw `Belum Dimulai` → `planned`, `Sedang Berjalan` → `upcoming`, `Selesai` → `completed`.
+- **Tests**: colocated `*.test.ts` files run with Bun; add or update tests alongside behaviour changes.
+- **Do not edit** `routeTree.gen.ts` or push directly to `main`; work on `develop`.
+- **Verify** with `bunx tsc --noEmit && bun test && bun run build`.
 
 ---
 

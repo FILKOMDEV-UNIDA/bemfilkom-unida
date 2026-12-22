@@ -1,4 +1,3 @@
-import { formatEventDate } from '../lib/formatEventDate'
 import { eventStatusLabels, events as eventItems } from './events'
 
 export type HomeStat = {
@@ -63,13 +62,13 @@ export const about = {
 
 export const stats: HomeStat[] = [
   {
-    value: '24+',
+    value: '21+',
     label: 'Program Kerja',
     icon: '/images/home/icon-arrow-up.svg',
     iconClass: 'size-5',
   },
   {
-    value: '30+',
+    value: '38+',
     label: 'Anggota',
     icon: '/images/home/icon-arrow-up.svg',
     iconClass: 'size-5',
@@ -126,29 +125,41 @@ export const programs = {
   intro:
     'Our platforms and programs aim to holistically develop the potential of every FILKOM student through technology, innovation, and collaboration.',
   items: [
-    { image: '/images/home/program-1.webp' },
+    {
+      image: '/images/home/program-1.webp',
+      title: 'LDKM FILKOM',
+      description:
+        'Pelatihan dasar kepemimpinan untuk mengembangkan kemampuan komunikasi, kerja sama, tanggung jawab, dan pengambilan keputusan mahasiswa.',
+    },
     {
       image: '/images/home/program-2.webp',
-      title: 'Academica',
-      description: 'Program pengembangan akademik dan keprofesian mahasiswa FILKOM.',
+      title: 'IT Talent Competition',
+      description:
+        'Kompetisi di bidang teknologi dan ilmu komputer sebagai wadah untuk mengembangkan kemampuan dan kreativitas peserta.',
     },
-    { image: '/images/home/program-3.webp' },
+    {
+      image: '/images/home/program-3.webp',
+      title: 'Open Karir',
+      description:
+        'Kegiatan pengembangan personal branding melalui edukasi LinkedIn dan pembuatan foto profil profesional.',
+    },
     {
       image: '/images/home/news-1.webp',
-      title: 'Beasiswa',
-      description: 'Dukungan biaya untuk wujudkan impian pendidikanmu.',
+      title: 'Hello World',
+      description:
+        'Kolaborasi pengembangan website antar-BEM Fakultas di lingkungan Universitas Djuanda.',
     },
     {
       image: '/images/home/news-3.webp',
-      title: 'Mentoring Karier',
-      description: 'Temukan arah karier bersama mentor berpengalaman.',
+      title: 'Akademika',
+      description:
+        'Wadah belajar, berbagi pengetahuan, diskusi, dan penyebaran informasi akademik untuk mendukung pengembangan mahasiswa FILKOM.',
     },
   ] satisfies HomeProgram[],
 }
 
 export type HomeEvent = {
   date: string
-  image?: string
   badge: string
   title: string
   department: string
@@ -161,7 +172,6 @@ export type HomeEvent = {
 
 export const events: HomeEvent[] = eventItems.map((event) => ({
   date: event.date,
-  image: event.image,
   badge: eventStatusLabels[event.status],
   title: event.title,
   department: event.category,
@@ -169,8 +179,8 @@ export const events: HomeEvent[] = eventItems.map((event) => ({
   team: [],
   extraMembers: '',
   meta: [
-    { icon: '/images/home/tl-date.svg', text: formatEventDate(event.date).full },
-    { icon: '/images/home/tl-place.svg', text: event.location },
+    { icon: '/images/home/tl-date.svg', text: event.time },
+    { icon: '/images/home/tl-place.svg', text: `Sasaran: ${event.target}` },
     { icon: '/images/home/tl-desc.svg', text: event.summary },
   ],
   linkLabel: 'lihat selengkapnya',
@@ -178,18 +188,21 @@ export const events: HomeEvent[] = eventItems.map((event) => ({
 
 export const news: HomeNews[] = [
   {
-    title: 'beasiswa.',
-    description: 'Dukungan biaya untuk wujudkan impian pendidikanmu',
+    title: 'LDKM FILKOM',
+    description:
+      'Pelatihan dasar kepemimpinan untuk mahasiswa FILKOM Angkatan 2026 pada Desember 2026.',
     image: '/images/home/news-1.webp',
   },
   {
-    title: 'pelatihan intensif.',
-    description: 'Tingkatkan keterampilan Anda dengan program pembelajaran mendalam.',
+    title: 'IT Talent Competition',
+    description:
+      'Kompetisi teknologi dan ilmu komputer untuk mahasiswa dan siswa SMA/SMK sederajat pada April 2027.',
     image: '/images/home/news-2.webp',
   },
   {
-    title: 'mentoring karier',
-    description: 'Temukan arah karier bersama mentor berpengalaman.',
+    title: 'Open Karir',
+    description:
+      'Pengembangan personal branding melalui edukasi LinkedIn dan pembuatan foto profil profesional.',
     image: '/images/home/news-3.webp',
   },
 ]

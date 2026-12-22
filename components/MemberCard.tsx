@@ -9,7 +9,7 @@ export function MemberCard({ member, className }: { member: Member; className: s
 
   return (
     <article
-      className={`relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_55%_26%_at_46.7%_101.5%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)] before:opacity-0 motion-safe:before:transition-opacity hover:before:opacity-100 ${highlighted ? 'before:opacity-100' : ''} ${className}`}
+      className={`relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_55%_26%_at_46.7%_101.5%,rgba(14,116,144,0.16),rgba(14,116,144,0.06)_45%,transparent_75%)] dark:before:bg-[radial-gradient(ellipse_55%_26%_at_46.7%_101.5%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)] before:opacity-0 motion-safe:before:transition-opacity hover:before:opacity-100 ${highlighted ? 'before:opacity-100' : ''} ${className}`}
     >
       <div className="aspect-[424/354] overflow-hidden rounded-[32px]">
         <img
@@ -26,7 +26,10 @@ export function MemberCard({ member, className }: { member: Member; className: s
         <h3 className={`${trimText} font-display text-[32px] leading-[0.9817] font-semibold text-white xl:text-[46px]`}>
           {member.name}
         </h3>
-        <p className={`${trimText} mt-3 text-sm leading-[0.9817] text-silver`}>{member.role}</p>
+        <p className={`${trimText} mt-3 text-sm leading-[0.9817] text-silver`}>
+          {member.role}
+          {member.year ? ` · ${member.year}` : ''}
+        </p>
         <div className="mt-6 flex items-start justify-between text-fog">
           <span className="flex items-center gap-5">
             {member.linkedin ? (

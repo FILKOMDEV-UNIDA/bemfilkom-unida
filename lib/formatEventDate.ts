@@ -13,6 +13,13 @@ const monthNames = [
   'Des',
 ]
 
+export type FormattedEventDate = {
+  day: string
+  month: string
+  year: string
+  full: string
+}
+
 const monthLines = [
   ['ja', 'nu', 'ari'],
   ['feb', 'ru', 'ari'],
@@ -27,13 +34,6 @@ const monthLines = [
   ['no', 'vem', 'ber'],
   ['des', 'em', 'ber'],
 ]
-
-export type FormattedEventDate = {
-  day: string
-  month: string
-  year: string
-  full: string
-}
 
 export type EventCardDate = {
   day: string

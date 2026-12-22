@@ -11,19 +11,22 @@ import {
 } from './events'
 
 describe('events', () => {
-  test('holds the twelve gallery events', () => {
-    expect(events.length).toBe(12)
-    expect(getUpcomingEvents().length).toBe(4)
-    expect(getPlannedEvents().length).toBe(8)
+  test('holds every program kerja as an event', () => {
+    expect(events.length).toBe(21)
+    expect(getUpcomingEvents().length).toBe(1)
+    expect(getPlannedEvents().length).toBe(19)
+    expect(getCompletedEvents().length).toBe(1)
   })
 
   test('codes are unique', () => {
     expect(new Set(events.map((event) => event.code)).size).toBe(events.length)
   })
 
-  test('every event has a status label', () => {
+  test('every event has a status label, time, and target', () => {
     for (const event of events) {
       expect(eventStatusLabels[event.status].length).toBeGreaterThan(0)
+      expect(event.time.trim().length).toBeGreaterThan(0)
+      expect(event.target.trim().length).toBeGreaterThan(0)
     }
   })
 
@@ -46,19 +49,18 @@ describe('events', () => {
     expect(upcoming.every((event) => event.status === 'upcoming')).toBe(true)
     const dates = upcoming.map((event) => event.date)
     expect(dates).toEqual([...dates].sort())
-    expect(dates[0]).toBe('2026-12-10')
-    expect(dates[3]).toBe('2027-03-08')
+    expect(dates[0]).toBe('2026-09-01')
   })
 
   test('planned events are grouped by status and sorted ascending', () => {
     const planned = getPlannedEvents()
-    expect(planned.length).toBe(8)
+    expect(planned.length).toBe(19)
     expect(planned.every((event) => event.status === 'planned')).toBe(true)
     expect(getEventsByStatus('planned').length).toBe(planned.length)
     const dates = planned.map((event) => event.date)
     expect(dates).toEqual([...dates].sort())
-    expect(dates[0]).toBe('2027-04-12')
-    expect(dates[7]).toBe('2027-11-30')
+    expect(dates[0]).toBe('2026-09-05')
+    expect(dates[18]).toBe('2027-06-15')
   })
 
   test('completed events are sorted descending', () => {
@@ -69,7 +71,7 @@ describe('events', () => {
   })
 
   test('events can be looked up by title', () => {
-    expect(events.find((event) => event.title === 'Musik Akustik Sunset')?.code).toBe('EVT-26-010')
+    expect(events.find((event) => event.title === 'LDKM')?.code).toBe('PRG-BPH-02')
     expect(events.find((event) => event.title === 'Missing Event')).toBeUndefined()
   })
 })

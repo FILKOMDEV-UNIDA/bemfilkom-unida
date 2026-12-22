@@ -9,19 +9,19 @@ export const eventsPageCopy = {
     description: 'Cek jadwal kegiatan, workshop, sampai proker terbaru BEM FILKOM di sini.',
   },
   upcoming: {
-    title: 'Event Mendatang',
+    title: 'Event Sedang Berjalan',
   },
   planned: {
     titleLead: 'Event yang',
-    titleAccent: 'kami rencanakan.',
+    titleAccent: 'akan kami jalankan.',
   },
   card: {
     openDetail: (title: string) => `Lihat detail ${title}`,
   },
   detail: {
     close: 'Tutup detail acara',
-    date: 'Tanggal',
-    location: 'Lokasi',
+    time: 'Waktu',
+    target: 'Sasaran',
     category: 'Kategori',
     code: 'Kode',
   },

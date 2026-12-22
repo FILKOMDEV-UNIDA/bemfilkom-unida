@@ -1,7 +1,7 @@
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { act, createElement } from 'react'
-import { events } from '../../../data/events'
+import { getPlannedEvents, getUpcomingEvents } from '../../../data/events'
 
 GlobalRegistrator.register({ url: 'http://localhost/events' })
 
@@ -39,36 +39,41 @@ function findButton(container: HTMLElement, label: string) {
 }
 
 describe('EventList', () => {
-  test('renders the upcoming and planned grids with all twelve cards', () => {
+  test('renders the ongoing and planned grids with the visible program cards', () => {
     const { container, unmount } = renderList()
 
     const upcoming = container.querySelector('#upcoming-events-title')?.parentElement
     const planned = container.querySelector('#planned-events-title')?.parentElement
-    expect(upcoming?.querySelectorAll('article').length).toBe(4)
-    expect(planned?.querySelectorAll('article').length).toBe(8)
-    expect(container.querySelectorAll('article').length).toBe(events.length)
+    const upcomingEvents = getUpcomingEvents()
+    const plannedEvents = getPlannedEvents()
+    expect(upcoming?.querySelectorAll('article').length).toBe(upcomingEvents.length)
+    expect(planned?.querySelectorAll('article').length).toBe(plannedEvents.length)
+    expect(container.querySelectorAll('article').length).toBe(
+      upcomingEvents.length + plannedEvents.length,
+    )
 
-    for (const event of events) {
-      expect(container.textContent).toContain(event.summary)
+    for (const event of [...upcomingEvents, ...plannedEvents]) {
+      expect(container.textContent).toContain(event.title)
     }
     unmount()
   })
 
-  test('stacks month labels and keeps two-digit days on cards', () => {
+  test('stacks month lines and keeps two-digit days on cards', () => {
     const { container, unmount } = renderList()
 
-    expect(container.textContent).toContain('10')
-    expect(container.textContent).toContain('desember')
-    expect(container.textContent).toContain('januari')
+    expect(container.textContent).toContain('02')
+    expect(container.textContent).toContain('februari')
+    expect(container.textContent).toContain('05')
+    expect(container.textContent).toContain('september')
     expect(container.textContent).toContain('08')
-    expect(container.textContent).toContain('maret')
+    expect(container.textContent).toContain('januari')
     unmount()
   })
 
   test('opens event details in a dialog and closes it with the close button', () => {
     const { container, unmount } = renderList()
 
-    const detailButton = findButton(container, 'Lihat detail Musik Akustik Sunset')
+    const detailButton = findButton(container, 'Lihat detail LDKM')
     expect(detailButton).toBeDefined()
 
     act(() => {
@@ -77,10 +82,10 @@ describe('EventList', () => {
 
     const dialog = container.querySelector('[role="dialog"]')
     expect(dialog).not.toBeNull()
-    expect(dialog?.textContent).toContain('Musik Akustik Sunset')
-    expect(dialog?.textContent).toContain('EVT-26-010')
-    expect(dialog?.textContent).toContain('10 Des 2026')
-    expect(dialog?.textContent).toContain('Taman Unida, Bogor')
+    expect(dialog?.textContent).toContain('LDKM')
+    expect(dialog?.textContent).toContain('PRG-BPH-02')
+    expect(dialog?.textContent).toContain('Awal Februari 2027')
+    expect(dialog?.textContent).toContain('Mahasiswa FILKOM Angkatan 2026')
     expect(document.body.style.overflow).toBe('hidden')
 
     const closeButton = findButton(container, 'Tutup detail acara')
@@ -95,7 +100,7 @@ describe('EventList', () => {
   test('closes the dialog with Escape', () => {
     const { container, unmount } = renderList()
 
-    const detailButton = findButton(container, 'Lihat detail Nonton Film di Bawah Bintang')
+    const detailButton = findButton(container, 'Lihat detail IT Talent Competition')
     act(() => {
       detailButton?.click()
     })
