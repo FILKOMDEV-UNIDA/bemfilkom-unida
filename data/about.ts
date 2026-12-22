@@ -126,13 +126,13 @@ export const DIVISIONS: Division[] = [
       member('Nasywa Nayla', 'Student Association', 'nasywa-nayla', {
         github: 'https://github.com/nasywanayla119-glitch',
       }),
-      member('Tubagus M. Ihsan', 'Student Association', 'tubagus-m-ihsan'),
-      member('Nurjihan Djakwan', 'Student Association', 'nurjihan-djakwan'),
+      member('Tubagus', 'Student Association', 'tubagus-m-ihsan'),
+      member('Nurjihan', 'Student Association', 'nurjihan-djakwan'),
       member('Indria Nur Putri', 'Student Association', 'indria-nur-putri'),
       member('Aji', 'Student Association', 'aji'),
-      member('Ken Farrel Wahab', 'Student Association', 'ken-farrel-wahab'),
-      member('M. Ikhsan Ramadhani', 'Student Association', 'm-ikhsan-ramadhani'),
-      member('Muhammad Raeyhan', 'Student Association', 'muhammad-raeyhan'),
+      member('Ken Farrel', 'Student Association', 'ken-farrel-wahab'),
+      member('M. Ikhsan', 'Student Association', 'm-ikhsan-ramadhani'),
+      member('Raeyhan', 'Student Association', 'muhammad-raeyhan'),
     ],
     programs: [],
   },
@@ -160,6 +160,7 @@ export const DIVISIONS: Division[] = [
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
+      member('Farhan', 'Media Information', 'muhammad-abdullah-farhan'),
     ],
     programs: [],
   },
@@ -186,7 +187,7 @@ export const DIVISIONS: Division[] = [
         github: 'https://github.com/nrxtka',
       }),
      
-      member('Ghifari Hendrawansyah', 'Public Relations', 'ghifari-hendrawansyah'),
+      member('Ghifari', 'Public Relations', 'ghifari-hendrawansyah'),
       member('Farhan', 'Public Relations', 'farhan', {
         github: 'https://github.com/farhanalghifari13',
       }),
