@@ -160,7 +160,7 @@ export const DIVISIONS: Division[] = [
       member('Raden M. Rogib', 'Media Information', 'raden-m-rogib', {
         github: 'https://github.com/RADENROGIB',
       }),
-      member('Muhammad Abdullah Farhan', 'Media Information', 'muhammad-abdullah-farhan'),
+      member('Abdullah Farhan', 'Media Information', 'muhammad-abdullah-farhan'),
     ],
     programs: [],
   },
