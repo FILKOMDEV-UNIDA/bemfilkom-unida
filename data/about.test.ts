@@ -20,7 +20,7 @@ describe('about data', () => {
   test('member counts per section', () => {
     expect(sections.map((section) => section.members.length)).toEqual([5, 6, 15, 7, 7])
     expect(members).toHaveLength(40)
-    expect(new Set(members.map((member) => member.name)).size).toBe(40)
+    expect(new Set(members.map((member) => member.image)).size).toBe(40)
   })
 
   test('ids are url safe slugs for /about/$slug', () => {
