@@ -100,7 +100,7 @@ export const DIVISIONS: Division[] = [
     description:
       'Mengembangkan potensi mahasiswa melalui kegiatan pengembangan diri, keterampilan, dan kolaborasi di bidang teknologi maupun nonteknologi.',
     members: [
-      member('Alee', 'Koordinator', '2024', 'alee', {
+      member('Alee', 'Koordinator', '2024', 'ale', {
         linkedin: 'https://www.linkedin.com/in/ali-imannudin/',
         github: 'https://github.com/aliimndev',
       }),
