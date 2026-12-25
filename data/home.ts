@@ -45,12 +45,11 @@ export const hero = {
 }
 
 export const focusAreas: Array<{ label: string; icon?: string }> = [
-  { label: 'LDKM FILKOM', icon: '/images/home/icon-study.svg' },
-  { label: 'Milad FILKOM', icon: '/images/home/icon-community.svg' },
-  { label: 'KPU FILKOM', icon: '/images/home/icon-curhat.svg' },
-  { label: 'Absendulu', icon: '/images/home/icon-achievers.svg' },
-  { label: 'Akademika', icon: '/images/home/icon-study.svg' },
-  { label: 'MenfessFilkom', icon: '/images/home/icon-community.svg' },
+  { label: 'LDKM FILKOM', icon: '/images/home/ldkm.png' },
+  { label: 'KPU FILKOM', icon: '/images/home/kpu.webp' },
+  { label: 'Absendulu', icon: '/images/home/Absendulu.webp' },
+  { label: 'Akademika', icon: '/images/home/akademika.png' },
+  { label: 'MenfessFilkom', icon: '/images/home/menfees.png' },
 ]
 
 export const about = {
