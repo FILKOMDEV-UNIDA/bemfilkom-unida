@@ -125,34 +125,40 @@ export const programs = {
     'Our platforms and programs aim to holistically develop the potential of every FILKOM student through technology, innovation, and collaboration.',
   items: [
     {
-      image: '/images/home/program-1.webp',
-      title: 'LDKM FILKOM',
+      image: '/images/home/pkkmb.webp',
+      title: 'PKKMB FILKOM 2026',
       description:
-        'Pelatihan dasar kepemimpinan untuk mengembangkan kemampuan komunikasi, kerja sama, tanggung jawab, dan pengambilan keputusan mahasiswa.',
+        'Pengenalan kehidupan kampus bagi mahasiswa baru FILKOM untuk membangun kebersamaan, solidaritas, dan adaptasi di lingkungan universitas.',
     },
     {
-      image: '/images/home/program-2.webp',
-      title: 'IT Talent Competition',
+      image: '/images/home/milad.webp',
+      title: 'Milad FILKOM Ke-5',
       description:
-        'Kompetisi di bidang teknologi dan ilmu komputer sebagai wadah untuk mengembangkan kemampuan dan kreativitas peserta.',
+        'Perayaan ulang tahun Fakultas Ilmu Komputer ke-5 sebagai wadah kebersamaan dan apresiasi bagi seluruh warga FILKOM.',
     },
     {
-      image: '/images/home/program-3.webp',
-      title: 'Open Karir',
+      image: '/images/home/open-career.webp',
+      title: 'Open Career',
       description:
         'Kegiatan pengembangan personal branding melalui edukasi LinkedIn dan pembuatan foto profil profesional.',
     },
     {
-      image: '/images/home/news-1.webp',
-      title: 'Hello World',
-      description:
-        'Kolaborasi pengembangan website antar-BEM Fakultas di lingkungan Universitas Djuanda.',
-    },
-    {
-      image: '/images/home/news-3.webp',
+      image: '/images/home/opening-akademika.webp',
       title: 'Akademika',
       description:
         'Wadah belajar, berbagi pengetahuan, diskusi, dan penyebaran informasi akademik untuk mendukung pengembangan mahasiswa FILKOM.',
+    },
+    {
+      image: '/images/home/visiting-lecturer.webp',
+      title: 'Visiting Lecturer',
+      description:
+        'Sesi berbagi wawasan bersama dosen tamu untuk memperluas pengetahuan akademik dan pengalaman mahasiswa FILKOM.',
+    },
+    {
+      image: '/images/home/umkm.webp',
+      title: 'UMKM Go Visual',
+      description:
+        'Kolaborasi pengembangan identitas visual dan promosi bersama pelaku UMKM untuk mendukung pertumbuhan usaha lokal.',
     },
   ] satisfies HomeProgram[],
 }
