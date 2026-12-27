@@ -2,9 +2,9 @@ import { visionMission } from '../../../data/home'
 
 export function VisionMission() {
   return (
-    <section className="mx-auto mt-[150px] max-w-[1512px] px-6 md:px-12 xl:px-24">
+    <section className="mx-auto mt-16 max-w-[1512px] px-6 sm:mt-24 md:mt-[100px] md:px-12 xl:mt-[150px] xl:px-24">
       <div className="flex flex-col gap-10 xl:flex-row xl:gap-[165px]">
-        <h2 className="font-display text-[44px] font-semibold leading-[1.1] tracking-[0.02em] md:text-6xl xl:w-[507px]">
+        <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-[44px] md:text-6xl xl:w-[507px]">
           Vision &amp; Mission.
         </h2>
         <p className="text-[20px] leading-[1.23] tracking-[0.52px] text-fog md:text-[26px] xl:w-[648px]">

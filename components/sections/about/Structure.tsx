@@ -65,7 +65,7 @@ function BphSection({ division }: { division: Division }) {
     <section
       id={division.id}
       aria-labelledby={`${division.id}-title`}
-      className={`${wrapClass} mt-[120px] scroll-mt-32 xl:mt-[200px]`}
+      className={`${wrapClass} mt-16 scroll-mt-32 sm:mt-24 xl:mt-[200px]`}
     >
       <div className="grid gap-12 xl:grid-cols-3 xl:gap-6">
         <div>
@@ -107,7 +107,7 @@ function DivisionSection({ division }: { division: Division }) {
     <section
       id={division.id}
       aria-labelledby={`${division.id}-title`}
-      className="mt-[120px] scroll-mt-32 xl:mt-[186px] xl:[#bph+&]:mt-[182px]"
+      className="mt-16 scroll-mt-32 sm:mt-24 xl:mt-[186px] xl:[#bph+&]:mt-[182px]"
     >
       <div className={`${wrapClass} grid gap-8 xl:min-h-[183px] xl:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-6 min-[1368px]:grid-cols-[minmax(0,1fr)_616px]`}>
         <SectionTitle id={division.id} lines={division.titleLines} />

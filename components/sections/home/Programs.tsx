@@ -24,9 +24,9 @@ export function Programs() {
       <style>{css}</style>
       <div className="overflow-clip rounded-[40px] bg-midnight">
         <div className="px-6 pb-10 pt-12 md:px-12 xl:pl-[45px] xl:pr-0 xl:-mr-[169px] xl:pb-[45px] xl:pt-[59px]">
-          <div className="flex flex-col gap-[96px]">
-            <div className="flex flex-col items-start gap-6 xl:flex-row xl:items-center xl:gap-[214px]">
-              <p className="font-display text-5xl font-semibold leading-[1.1] tracking-[0.02em] md:text-7xl xl:text-[96px]">
+            <div className="flex flex-col gap-14 md:gap-[96px]">
+              <div className="flex flex-col items-start gap-6 xl:flex-row xl:items-center xl:gap-[214px]">
+                <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-5xl md:text-7xl xl:text-[96px]">
                 Our -
                 <br aria-hidden />
                 <span className="text-ocean">Programs.</span>

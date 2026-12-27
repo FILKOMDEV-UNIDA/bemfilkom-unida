@@ -8,7 +8,7 @@ const trackClass =
   'px-[max(1.5rem,calc((100%-1320px)/2))] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
 const trimText = '[text-box:trim-both_cap_alphabetic]'
 const glowClass =
-  'relative isolate overflow-hidden rounded-[32px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,rgba(14,116,144,0.14),rgba(14,116,144,0.05)_45%,transparent_75%)] dark:before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)]'
+  'relative isolate overflow-hidden rounded-[24px] bg-midnight before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,rgba(14,116,144,0.14),rgba(14,116,144,0.05)_45%,transparent_75%)] dark:before:bg-[radial-gradient(ellipse_60%_30%_at_50%_104%,#073d58,#073d58d9_30%,#073d586b_60%,#073d581c_84%,#073d5800)]'
 
 function titleLines(division: Division) {
   return ['Proker', ...division.titleLines]
@@ -43,15 +43,15 @@ function ProgramCard({
           aria-expanded={open}
           aria-controls={hasDetail ? bodyId : undefined}
           onClick={onToggle}
-          className="flex w-full cursor-pointer items-center justify-between gap-6 px-6 py-7 text-left focus-visible:ring-2 focus-visible:ring-aqua focus-visible:ring-inset sm:px-10 xl:px-[68px] xl:py-[46px]"
+          className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 sm:px-7 xl:px-9 xl:py-6"
         >
           <span
-            className={`${trimText} font-display text-4xl leading-[1.1] font-semibold tracking-[0.02em] text-white sm:text-5xl xl:text-[64px]`}
+            className={`${trimText} font-display text-2xl leading-[1.3] font-semibold tracking-[0.02em] text-white sm:text-3xl xl:text-[32px]`}
           >
             {program.title}
           </span>
           <ChevronRightIcon
-            className={`h-9 w-6 shrink-0 text-white transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-90' : '-rotate-90'}`}
+            className={`h-5 w-3.5 shrink-0 text-white transition-transform duration-300 motion-reduce:transition-none ${open ? 'rotate-90' : '-rotate-90'}`}
           />
         </button>
       </h2>
@@ -61,43 +61,43 @@ function ProgramCard({
           id={bodyId}
           role="region"
           aria-labelledby={buttonId}
-          className="px-6 pb-10 sm:px-10 xl:px-[68px] xl:pb-16"
+          className="px-5 pb-6 sm:px-6 xl:px-8 xl:pb-8"
         >
           {program.description && (
             <p
-              className="max-w-[1227px] text-[17px] leading-[1.2] tracking-[0.02em] text-white xl:text-[24px]"
+              className="max-w-[1227px] text-[15px] leading-[1.5] tracking-[0.02em] text-white xl:text-[17px]"
             >
               {program.description}
             </p>
           )}
           {(program.target || program.time || program.status) && (
-            <dl className="mt-7 grid gap-x-8 gap-y-4 sm:grid-cols-3">
+            <dl className="mt-5 grid gap-x-6 gap-y-3 sm:grid-cols-3">
               {program.target && (
                 <div>
-                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                  <dt className="text-xs font-semibold tracking-[0.12em] text-silver uppercase">
                     Sasaran
                   </dt>
-                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                  <dd className="mt-1 text-[15px] leading-[1.4] tracking-[0.02em] text-white xl:text-[17px]">
                     {program.target}
                   </dd>
                 </div>
               )}
               {program.time && (
                 <div>
-                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                  <dt className="text-xs font-semibold tracking-[0.12em] text-silver uppercase">
                     Waktu
                   </dt>
-                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                  <dd className="mt-1 text-[15px] leading-[1.4] tracking-[0.02em] text-white xl:text-[17px]">
                     {program.time}
                   </dd>
                 </div>
               )}
               {program.status && (
                 <div>
-                  <dt className="text-sm font-semibold tracking-[0.12em] text-silver uppercase">
+                  <dt className="text-xs font-semibold tracking-[0.12em] text-silver uppercase">
                     Status
                   </dt>
-                  <dd className="mt-1 text-[17px] leading-[1.35] tracking-[0.02em] text-white xl:text-[20px]">
+                  <dd className="mt-1 text-[15px] leading-[1.4] tracking-[0.02em] text-white xl:text-[17px]">
                     {program.status}
                   </dd>
                 </div>
@@ -106,11 +106,11 @@ function ProgramCard({
           )}
           {program.background && (
             <>
-              <h3 className="mt-7 font-display text-[26px] leading-[1.2] font-bold text-white xl:text-[36px]">
+              <h3 className="mt-5 font-display text-lg leading-[1.3] font-bold text-white xl:text-xl">
                 Latar Belakang
               </h3>
               <p
-                className="mt-2 max-w-[1227px] text-[17px] leading-[1.2] tracking-[0.02em] text-white xl:text-[24px]"
+                className="mt-1.5 max-w-[1227px] text-[15px] leading-[1.5] tracking-[0.02em] text-white xl:text-[17px]"
               >
                 {program.background}
               </p>
@@ -118,10 +118,10 @@ function ProgramCard({
           )}
           {program.goals && program.goals.length > 0 && (
             <>
-              <h3 className="mt-7 font-display text-[26px] leading-[1.2] font-bold text-fog xl:text-[36px]">
+              <h3 className="mt-5 font-display text-lg leading-[1.3] font-bold text-fog xl:text-xl">
                 Tujuan Utama
               </h3>
-              <ul className="mt-2 list-disc ps-6 text-[17px] leading-[1.45] tracking-[0.02em] text-white xl:text-[24px] xl:leading-[1.2]">
+              <ul className="mt-1.5 list-disc ps-5 text-[15px] leading-[1.5] tracking-[0.02em] text-white xl:text-[17px]">
                 {program.goals.map((goal) => (
                   <li key={goal} className="mt-1 first:mt-0">
                     {goal}
@@ -175,8 +175,8 @@ export function Proker({ division }: { division: Division }) {
       </section>
 
       {division.programs.length > 0 && (
-        <section aria-label={`Program kerja ${title}`} className={`${wrapClass} mt-12 xl:mt-[52px]`}>
-          <div className="flex flex-col gap-9 xl:gap-10">
+        <section aria-label={`Program kerja ${title}`} className={`${wrapClass} mt-8 xl:mt-10`}>
+          <div className="flex flex-col gap-4 xl:gap-5">
             {division.programs.map((program) => (
               <ProgramCard
                 key={program.title}
@@ -191,7 +191,7 @@ export function Proker({ division }: { division: Division }) {
         </section>
       )}
 
-      <section aria-labelledby="anggota-title" className="mt-[120px] xl:mt-[169px]">
+      <section aria-labelledby="anggota-title" className="mt-16 sm:mt-24 xl:mt-[169px]">
         <div className={`${wrapClass} flex items-center justify-between gap-4`}>
           <h2
             id="anggota-title"
