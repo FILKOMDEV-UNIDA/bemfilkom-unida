@@ -24,7 +24,7 @@ export const Route = createRootRoute({
       {
         rel: 'icon',
         type: 'image/x-icon',
-        href: '/favicon.ico',
+        href: '/images/home/favicon.ico',
       },
       {
         rel: 'icon',

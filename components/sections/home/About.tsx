@@ -76,11 +76,11 @@ export function About() {
   return (
     <section
       id="about"
-      className="mx-auto mt-[90px] max-w-[1512px] px-6 md:px-12 xl:px-24"
+      className="mx-auto mt-14 max-w-[1512px] px-6 md:mt-[90px] md:px-12 xl:px-24"
     >
       <div className="flex flex-col gap-12 xl:flex-row xl:items-stretch">
         <div className="xl:w-[760px]">
-          <h2 className="font-display text-[44px] font-semibold leading-[1.1] tracking-[0.02em] md:text-6xl">
+          <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-[44px] md:text-6xl">
             Badan Eksekutif Mahasiswa <span className="text-ocean">FILKOM.</span>
           </h2>
           <p className="mt-[30px] text-[20px] leading-[1.23] tracking-[0.52px] text-fog md:text-[26px]">

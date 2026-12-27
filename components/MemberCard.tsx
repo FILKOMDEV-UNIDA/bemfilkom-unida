@@ -31,14 +31,14 @@ export function MemberCard({ member, className }: { member: Member; className: s
           {member.year ? ` · ${member.year}` : ''}
         </p>
         <div className="mt-6 flex items-start justify-between text-fog">
-          <span className="flex items-center gap-5">
+          <span className="flex items-center gap-6">
             {member.linkedin ? (
               <a
                 href={member.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`LinkedIn ${member.name}`}
-                className="relative z-10 inline-flex transition hover:text-white"
+                className="relative z-10 -m-2.5 inline-flex size-11 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
               >
                 <LinkedInIcon className="size-6" />
               </a>
@@ -51,7 +51,7 @@ export function MemberCard({ member, className }: { member: Member; className: s
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`GitHub ${member.name}`}
-                className="relative z-10 inline-flex transition hover:text-white"
+                className="relative z-10 -m-2.5 inline-flex size-11 items-center justify-center rounded-full transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
               >
                 <GitHubIcon className="size-6" />
               </a>

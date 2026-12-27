@@ -47,18 +47,18 @@ export function Timeline() {
   }
 
   return (
-    <section id="timeline" className="mx-auto mt-[50px] max-w-[1512px] px-6 md:px-12 xl:px-24">
-      <div className="rounded-[40px] bg-midnight px-6 py-12 md:px-12 xl:px-[45px] xl:pb-[45px] xl:pt-[47px]">
-        <p className="font-display text-5xl font-semibold leading-[1.1] tracking-[0.02em] md:text-7xl xl:text-[96px]">
+    <section id="timeline" className="mx-auto mt-[50px] max-w-[1512px] px-3 sm:px-6 md:px-12 xl:px-24">
+      <div className="rounded-[40px] bg-midnight px-3 py-10 sm:px-6 md:px-12 md:py-12 xl:px-[45px] xl:pb-[45px] xl:pt-[47px]">
+        <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-5xl md:text-7xl xl:text-[96px]">
           time-line
           <br />
           <span className="text-ocean">Programs.</span>
         </p>
         <div className="mt-10 flex flex-col gap-3 xl:mt-[35px] xl:flex-row">
-          <div className="rounded-[18px] bg-night p-6 md:p-12 xl:w-[738px] xl:shrink-0 xl:px-16 xl:py-14">
-            <div className="flex items-center justify-between">
+          <div className="rounded-[18px] bg-night p-2 sm:p-6 md:p-12 xl:w-[738px] xl:shrink-0 xl:px-16 xl:py-14">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <p className="text-3xl font-bold md:text-4xl">
+                <p className="text-2xl font-bold sm:text-3xl md:text-4xl">
                   {monthFormatter.format(new Date(view.year, view.month - 1, 1))}
                 </p>
                 <img src="/images/home/cal-chevron.svg" alt="" aria-hidden className="h-6 w-3" />
@@ -68,7 +68,7 @@ export function Timeline() {
                   type="button"
                   aria-label="Bulan sebelumnya"
                   onClick={() => moveMonth(-1)}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+                  className="flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
                 >
                   <LuChevronLeft className="size-6" aria-hidden />
                 </button>
@@ -76,7 +76,7 @@ export function Timeline() {
                   type="button"
                   aria-label="Bulan berikutnya"
                   onClick={() => moveMonth(1)}
-                  className="flex size-10 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+                  className="flex size-11 items-center justify-center rounded-full border border-white/15 transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
                 >
                   <LuChevronRight className="size-6" aria-hidden />
                 </button>
