@@ -13,8 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as ProjectRouteImport } from './routes/project'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as AboutSlugRouteImport } from './routes/about/$slug'
+import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +38,11 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectRoute = ProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutIndexRoute = AboutIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -46,20 +53,29 @@ const AboutSlugRoute = AboutSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => AboutRoute,
 } as any)
+const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
+  id: '/articles/$slug',
+  path: '/articles/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/about/': typeof AboutIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/about': typeof AboutIndexRoute
 }
 export interface FileRoutesById {
@@ -68,22 +84,40 @@ export interface FileRoutesById {
   '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
+  '/articles/$slug': typeof ArticlesSlugRoute
   '/about/': typeof AboutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/events' | '/about/$slug' | '/about/'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/events'
+    | '/project'
+    | '/about/$slug'
+    | '/articles/$slug'
+    | '/about/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/contact' | '/events' | '/about/$slug' | '/about'
+  to:
+    | '/'
+    | '/contact'
+    | '/events'
+    | '/project'
+    | '/about/$slug'
+    | '/articles/$slug'
+    | '/about'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/events'
+    | '/project'
     | '/about/$slug'
+    | '/articles/$slug'
     | '/about/'
   fileRoutesById: FileRoutesById
 }
@@ -92,6 +126,8 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  ProjectRoute: typeof ProjectRoute
+  ArticlesSlugRoute: typeof ArticlesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -124,6 +160,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project': {
+      id: '/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof ProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about/': {
       id: '/about/'
       path: '/'
@@ -137,6 +180,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/about/$slug'
       preLoaderRoute: typeof AboutSlugRouteImport
       parentRoute: typeof AboutRoute
+    }
+    '/articles/$slug': {
+      id: '/articles/$slug'
+      path: '/articles/$slug'
+      fullPath: '/articles/$slug'
+      preLoaderRoute: typeof ArticlesSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
   }
 }
@@ -158,6 +208,8 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  ProjectRoute: ProjectRoute,
+  ArticlesSlugRoute: ArticlesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

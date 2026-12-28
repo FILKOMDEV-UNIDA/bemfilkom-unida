@@ -43,7 +43,9 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   ├── about/
 │   │   ├── index.tsx          # /about     About (Hero + Structure)
 │   │   └── $slug.tsx          # /about/<slug>  Division proker page, no nav entry
-│   ├── events.tsx             # /events    Event gallery
+│   ├── events.tsx             # /events    Event agenda
+│   ├── articles/
+│   │   └── $slug.tsx          # /articles/<slug>  Report or announcement detail
 │   └── contact.tsx            # /contact   Contact
 │
 ├── components/                # Reusable React components
@@ -64,9 +66,8 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │       │   └── Structure.tsx  # BPH + division sections; "lihat proker mereka" links to /about/$slug
 │       ├── events/            # Sections for routes/events.tsx
 │       │   ├── Intro.tsx      # "Events." hero
-│       │   ├── EventList.tsx  # Upcoming + planned card grids, dialog state
-│       │   ├── EventCard.tsx  # Event card with arrow trigger
-│       │   └── EventDetailDialog.tsx
+│       │   ├── EventList.tsx  # Status/category filters, featured event, month-grouped agenda
+│       │   └── EventCard.tsx  # Featured photo card and agenda row (article link only when content exists)
 │       └── contact/           # Sections for routes/contact.tsx
 │           └── Intro.tsx
 │
@@ -75,6 +76,7 @@ Code style: **TypeScript strict**, no semicolons at end of line, 2-space indent 
 │   ├── divisions.ts           # Legacy division list, not routed (owned by the HD-25 task)
 │   ├── events.ts              # Event list, statuses, and status helpers
 │   ├── eventsPage.ts          # Copy for the /events page
+│   ├── articles.ts            # Reports and news, single source; getArticleSlugForEvent maps event code to article
 │   └── nav.ts                 # NavItem type + the four navbar/footer links
 │
 ├── hooks/                     # Custom React hooks shared across pages
@@ -182,14 +184,17 @@ Files in `routes/` become URLs automatically:
 | `routes/about.tsx` | `/about` layout (`<Outlet />`) |
 | `routes/about/index.tsx` | `/about` |
 | `routes/about/$slug.tsx` | `/about/human-resource` — one file for every division's proker page, slug comes from `data/about.ts` |
-| `routes/events.tsx` | `/events` — Event gallery (hero + upcoming/planned cards) |
+| `routes/events.tsx` | `/events` — Event agenda (filters + featured event + month-grouped list) |
+| `routes/articles/$slug.tsx` | `/articles/<slug>` — Report or announcement detail, reached from Home Programs, News, and agenda rows that have content |
 | `routes/contact.tsx` | `/contact` |
 
 Static segments (no `$`) win over dynamic ones (`$slug`). Always navigate with the `Link` component, **never**
 `<a href>` — a plain anchor forces a full reload and kills client-side navigation.
 
 A route does not have to be in the navbar. `data/nav.ts` holds the four menu entries (`/`, `/about`, `/events`,
-`/contact`); the division proker pages are reached only from the "lihat proker mereka" buttons on `/about`.
+`/contact`); the division proker pages are reached only from the "lihat proker mereka" buttons on `/about`, and
+article pages from the Home Programs and News cards. `data/articles.ts` is the single source for both: `report`
+items derive from `programs.items` in `data/home.ts`, `news` items derive from scheduled events in `data/events.ts`.
 Both navbar and footer read `data/nav.ts`, so a page is in the menu in both places or in neither.
 
 ### One route, many pages: `$slug`

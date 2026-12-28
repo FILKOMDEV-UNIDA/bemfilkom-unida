@@ -8,11 +8,11 @@
 
 > The official website of BEM FILKOM UNIDA — Kabinet Ekakarsa. "Satu Karsa, Berjuta Asa."
 
-[GitHub](https://github.com/BEM-FILKOM-Universitas-Djuanda/bemfilkom-unida) · [Issues](https://github.com/BEM-FILKOM-Universitas-Djuanda/bemfilkom-unida/issues) · [Architecture](./docs/ARCHITECTURE.md)
+[GitHub](https://github.com/FILKOMDEV-UNIDA/bemfilkom-unida.git) · [Issues](https://github.com/BEM-FILKOM-Universitas-Djuanda/bemfilkom-unida/issues) · [Architecture](./docs/ARCHITECTURE.md)
 
 </div>
 
-The BEM FILKOM UNIDA website is a full-stack SSR site built with **TanStack Start** and **React 19**, styled with **Tailwind CSS v4**, running on **Bun**, and deployed to **Cloudflare Workers**.
+The BEM FILKOM UNIDA website is a full-stack SSR site built with **TanStack Start** and **React 19**, styled with **Tailwind CSS v4**, running on **Bun**, and deployed to **Vercel**.
 
 ---
 
@@ -22,7 +22,7 @@ The BEM FILKOM UNIDA website is a full-stack SSR site built with **TanStack Star
 - **Interactive hero** with a WebGL background cubes grid, animated navbar, and marquee info strip
 - **Typed content layer** — all copy and data live in `data/`, components stay presentational
 - **Live organisation data** — 5 divisions, 38 members, and 21 programs in `data/about.ts`; events are derived from programs in `data/events.ts`
-- **Cloudflare Workers deployment** via Nitro, with GitHub Actions CI/CD
+- **Vercel deployment** via Nitro (`preset: 'vercel'`), with GitHub Actions CI
 
 ---
 
@@ -33,7 +33,7 @@ The BEM FILKOM UNIDA website is a full-stack SSR site built with **TanStack Star
 | Framework | TanStack Start (SSR), React 19, TypeScript |
 | Styling | Tailwind CSS v4, Motion, Three.js |
 | Runtime | Bun |
-| Deployment | Cloudflare Workers (Nitro), GitHub Actions |
+| Deployment | Vercel (Nitro `vercel` preset), GitHub Actions CI |
 
 ---
 
@@ -80,9 +80,10 @@ bun run dev   # http://localhost:3000
 | Command | Description |
 |---|---|
 | `bun run dev` | Dev server with HMR on port 3000 |
-| `bun run build` | Production build → Cloudflare Worker in `.output/` |
-| `bun run preview` | Run the built worker locally |
-| `bun run deploy` | Deploy to Cloudflare Workers |
+| `bun run build` | Production build → `.vercel/output/` |
+| `bun run preview` | Run the built output locally (`wrangler dev`) |
+| `bun run deploy` | Deploy via Wrangler (legacy; production deploys to Vercel from Git) |
+| `bun run generate-routes` | Regenerate `routeTree.gen.ts` |
 | `bun test` | Unit tests |
 | `bunx tsc --noEmit` | Type check |
 
@@ -97,7 +98,7 @@ Read this section and [`AGENTS.md`](./AGENTS.md) before editing. Key points:
 - **No `src/`**: source lives in the project root. Keep page routes as thin composition files; put page sections in `components/sections/<page>/`.
 - **Content lives in `data/`**: update `data/about.ts` first when organisation data changes. Events, event counts, and home stats derive from it.
 - **Conventions**: no comments in source files, all prose in English, no semicolons, 2-space indent, single quotes, Tailwind utility classes only.
-- **UI behaviour**: event cards show a short `brief`; full description and metadata appear in `EventDetailDialog`. Event dates are displayed as a large day with stacked month lines (`des` / `em` / `ber`).
+- **UI behaviour**: `/events` shows a featured card and a month-grouped agenda with status/category filters; events with real content link to `/articles/$slug`. Event dates render on one line (`15 SEP`).
 - **Status mapping**: raw `Belum Dimulai` → `planned`, `Sedang Berjalan` → `upcoming`, `Selesai` → `completed`.
 - **Tests**: colocated `*.test.ts` files run with Bun; add or update tests alongside behaviour changes.
 - **Do not edit** `routeTree.gen.ts` or push directly to `main`; work on `develop`.
@@ -107,10 +108,12 @@ Read this section and [`AGENTS.md`](./AGENTS.md) before editing. Key points:
 
 ## Deployment
 
-Deploys go to **Cloudflare Workers** (worker name `bemfilkom-unida`, config in `wrangler.jsonc`).
+Production deploys to **Vercel** via the Git integration: pushing to `main` triggers a build from `.vercel/output/` (Nitro `preset: 'vercel'` in `vite.config.ts`). GitHub Actions (`.github/workflows/ci.yml`) runs type check, tests, and build on pushes and PRs to `main` and `develop`.
 
-- `develop` — day-to-day work, never deploys
-- `main` — production; a push triggers the deploy workflow
+- `develop` — day-to-day work, CI only
+- `main` — production; Vercel builds and deploys from Git
+
+The `preview` and `deploy` npm scripts still target Wrangler and are legacy; use the Vercel Git flow for releases.
 
 ---
 

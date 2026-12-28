@@ -19,12 +19,6 @@ export type HomeProgram = {
   description?: string
 }
 
-export type HomeNews = {
-  title: string
-  description: string
-  image: string
-}
-
 export const hero = {
   badge: 'Kabinet Ekakarsa · Satu Karsa, Berjuta Asa',
   headlineStart: 'Satu rumah untuk',
@@ -190,6 +184,12 @@ export const events: HomeEvent[] = eventItems.map((event) => ({
   ],
   linkLabel: 'lihat selengkapnya',
 }))
+
+export type HomeNews = {
+  title: string
+  description: string
+  image: string
+}
 
 export const news: HomeNews[] = [
   {

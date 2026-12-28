@@ -1,11 +1,19 @@
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { act, createElement } from 'react'
-import { getPlannedEvents, getUpcomingEvents } from '../../../data/events'
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from '@tanstack/react-router'
+import { events, getPlannedEvents, getUpcomingEvents } from '../../../data/events'
+import { getArticleSlugForEvent } from '../../../data/articles'
 
 GlobalRegistrator.register({ url: 'http://localhost/events' })
 
 const { createRoot } = await import('react-dom/client')
+const { RouterProvider } = await import('@tanstack/react-router')
 const { EventList } = await import('./EventList')
 
 beforeAll(() => {
@@ -16,12 +24,24 @@ afterAll(() => {
   GlobalRegistrator.unregister()
 })
 
-function renderList() {
+async function renderList() {
+  const rootRoute = createRootRoute()
+  const indexRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: '/events',
+    component: EventList,
+  })
+  const router = createRouter({
+    routeTree: rootRoute.addChildren([indexRoute]),
+    history: createMemoryHistory({ initialEntries: ['/events'] }),
+  })
+  await router.load()
+
   const container = document.createElement('div')
   document.body.appendChild(container)
   const root = createRoot(container)
   act(() => {
-    root.render(createElement(EventList))
+    root.render(createElement(RouterProvider, { router }))
   })
   return {
     container,
@@ -32,84 +52,72 @@ function renderList() {
   }
 }
 
-function findButton(container: HTMLElement, label: string) {
-  return [...container.querySelectorAll('button')].find(
-    (button) => button.getAttribute('aria-label') === label,
-  )
+function findChip(container: HTMLElement, label: string) {
+  return [...container.querySelectorAll('button')].find((button) => button.textContent === label)
 }
 
 describe('EventList', () => {
-  test('renders the ongoing and planned grids with the visible program cards', () => {
-    const { container, unmount } = renderList()
+  test('lists the featured event and the full chronological agenda', async () => {
+    const { container, unmount } = await renderList()
 
-    const upcoming = container.querySelector('#upcoming-events-title')?.parentElement
-    const planned = container.querySelector('#planned-events-title')?.parentElement
-    const upcomingEvents = getUpcomingEvents()
-    const plannedEvents = getPlannedEvents()
-    expect(upcoming?.querySelectorAll('article').length).toBe(upcomingEvents.length)
-    expect(planned?.querySelectorAll('article').length).toBe(plannedEvents.length)
-    expect(container.querySelectorAll('article').length).toBe(
-      upcomingEvents.length + plannedEvents.length,
-    )
-
-    for (const event of [...upcomingEvents, ...plannedEvents]) {
+    const visible = [...getUpcomingEvents(), ...getPlannedEvents()]
+    expect(container.querySelector('#featured-events-title')).not.toBeNull()
+    expect(container.querySelector('#agenda-events-title')).not.toBeNull()
+    for (const event of visible) {
       expect(container.textContent).toContain(event.title)
+    }
+    const articleLinks = [...container.querySelectorAll('a[aria-label^="Baca artikel "]')]
+    expect(articleLinks.length).toBe(visible.filter((event) => getArticleSlugForEvent(event.code)).length)
+    for (const link of articleLinks) {
+      expect(link.getAttribute('href')).toMatch(/^\/articles\//)
     }
     unmount()
   })
 
-  test('stacks month lines and keeps two-digit days on cards', () => {
-    const { container, unmount } = renderList()
+  test('groups the agenda by month with abbreviated dates', async () => {
+    const { container, unmount } = await renderList()
 
-    expect(container.textContent).toContain('02')
-    expect(container.textContent).toContain('februari')
-    expect(container.textContent).toContain('05')
-    expect(container.textContent).toContain('september')
-    expect(container.textContent).toContain('08')
-    expect(container.textContent).toContain('januari')
+    expect(container.textContent).toContain('September 2026')
+    expect(container.textContent).toContain('Februari 2027')
+    expect(container.textContent).toContain('Sep')
+    expect(container.textContent).toContain('Feb')
+    expect(container.textContent).toContain('Jan')
     unmount()
   })
 
-  test('opens event details in a dialog and closes it with the close button', () => {
-    const { container, unmount } = renderList()
-
-    const detailButton = findButton(container, 'Lihat detail LDKM')
-    expect(detailButton).toBeDefined()
+  test('filters events by status and category', async () => {
+    const { container, unmount } = await renderList()
+    const articleLinks = () => container.querySelectorAll('a[aria-label^="Baca artikel "]').length
 
     act(() => {
-      detailButton?.click()
+      findChip(container, 'Belum Dimulai')?.click()
     })
-
-    const dialog = container.querySelector('[role="dialog"]')
-    expect(dialog).not.toBeNull()
-    expect(dialog?.textContent).toContain('LDKM')
-    expect(dialog?.textContent).toContain('PRG-BPH-02')
-    expect(dialog?.textContent).toContain('Awal Februari 2027')
-    expect(dialog?.textContent).toContain('Mahasiswa FILKOM Angkatan 2026')
-    expect(document.body.style.overflow).toBe('hidden')
-
-    const closeButton = findButton(container, 'Tutup detail acara')
-    act(() => {
-      closeButton?.click()
-    })
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
-    expect(document.body.style.overflow).toBe('')
-    unmount()
-  })
-
-  test('closes the dialog with Escape', () => {
-    const { container, unmount } = renderList()
-
-    const detailButton = findButton(container, 'Lihat detail IT Talent Competition')
-    act(() => {
-      detailButton?.click()
-    })
-    expect(container.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(container.querySelector('#featured-events-title')).toBeNull()
+    expect(articleLinks()).toBe(
+      getPlannedEvents().filter((event) => getArticleSlugForEvent(event.code)).length,
+    )
 
     act(() => {
-      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+      findChip(container, 'BPH')?.click()
     })
-    expect(container.querySelector('[role="dialog"]')).toBeNull()
+    expect(articleLinks()).toBe(
+      getPlannedEvents().filter(
+        (event) => event.category === 'BPH' && getArticleSlugForEvent(event.code),
+      ).length,
+    )
+
+    act(() => {
+      findChip(container, 'Selesai')?.click()
+    })
+    expect(container.querySelector('#completed-events-title')).not.toBeNull()
+    expect(articleLinks()).toBe(
+      events.filter(
+        (event) =>
+          event.status === 'completed' &&
+          event.category === 'BPH' &&
+          getArticleSlugForEvent(event.code),
+      ).length,
+    )
     unmount()
   })
 })

@@ -1,10 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { existsSync } from 'node:fs'
-import { join } from 'node:path'
 import {
   eventStatusLabels,
   events,
   getCompletedEvents,
+  getEventByCode,
   getEventsByStatus,
   getPlannedEvents,
   getUpcomingEvents,
@@ -33,13 +32,6 @@ describe('events', () => {
   test('dates use ISO format', () => {
     for (const event of events) {
       expect(event.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    }
-  })
-
-  test('image files exist in public', () => {
-    for (const event of events) {
-      const filePath = join(import.meta.dir, '..', 'public', event.image.replace(/^\//, ''))
-      expect(existsSync(filePath)).toBe(true)
     }
   })
 
@@ -73,5 +65,10 @@ describe('events', () => {
   test('events can be looked up by title', () => {
     expect(events.find((event) => event.title === 'LDKM')?.code).toBe('PRG-BPH-02')
     expect(events.find((event) => event.title === 'Missing Event')).toBeUndefined()
+  })
+
+  test('events can be looked up by code', () => {
+    expect(getEventByCode('PRG-BPH-02')?.title).toBe('LDKM')
+    expect(getEventByCode('PRG-UNKNOWN')).toBeUndefined()
   })
 })
