@@ -57,7 +57,6 @@ export function Hero() {
             glowColor={isDarkTheme ? '#2fc5e0' : '#0891b2'}
             glow={0.35}
             gap={0.06}
-            idleDelay={0.5}
           />
         </Suspense>
       )}
