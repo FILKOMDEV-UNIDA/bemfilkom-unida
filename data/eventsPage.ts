@@ -1,6 +1,6 @@
 export const eventsPageCopy = {
   meta: {
-    title: 'Event — BEM FILKOM UNIDA',
+    title: 'BEM FILKOM UNIDA',
     description:
       'Jadwal kegiatan, workshop, dan program kerja terbaru BEM FILKOM Universitas Djuanda.',
   },

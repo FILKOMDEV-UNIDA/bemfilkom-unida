@@ -11,7 +11,7 @@ export type Article = {
   title: string
   summary: string
   body: string[]
-  image: string
+  image?: string
   date: string
   category: string
   meta: { label: string; value: string }[]

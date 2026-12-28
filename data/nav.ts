@@ -6,6 +6,6 @@ export type NavItem = {
 export const nav: NavItem[] = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
-  { to: '/events', label: 'Event' },
+  { to: '/project', label: 'Project' },
   { to: '/contact', label: 'Contact' },
 ]

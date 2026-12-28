@@ -13,14 +13,16 @@ export function FeaturedEventCard({ event }: { event: Event }) {
 
   return (
     <div className="relative mt-10 flex min-h-[420px] w-full flex-col justify-between overflow-hidden rounded-[32px] bg-midnight sm:min-h-[480px] xl:mt-[74px] xl:min-h-[540px]">
-      <img
-        src={event.image}
-        alt=""
-        aria-hidden
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 size-full object-cover"
-      />
+      {event.image && (
+        <img
+          src={event.image}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover"
+        />
+      )}
       <div
         aria-hidden
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,13,33,0.55)_0%,rgba(4,13,33,0.25)_35%,rgba(4,13,33,0.85)_75%,rgba(4,13,33,0.98)_100%)]"

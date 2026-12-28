@@ -37,7 +37,6 @@ export function Programs() {
                 <p className="text-[20px] leading-[1.23] tracking-[0.52px] md:text-[26px]">
                   {programs.intro}
                 </p>
-                <p className="text-sm text-silver">{programs.subcopy}</p>
               </div>
             </div>
 

@@ -117,7 +117,6 @@ export const visionMission = {
 export const programs = {
   intro:
     'Our platforms and programs aim to holistically develop the potential of every FILKOM student through technology, innovation, and collaboration.',
-  subcopy: 'Dokumentasi program yang telah dilaksanakan BEM FILKOM. Pilih kartu untuk membaca laporannya.',
   items: [
     {
       image: '/images/home/pkkmb.webp',

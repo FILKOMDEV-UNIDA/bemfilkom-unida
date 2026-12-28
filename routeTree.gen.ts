@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as ProjectRouteImport } from './routes/project'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as AboutSlugRouteImport } from './routes/about/$slug'
 import { Route as ArticlesSlugRouteImport } from './routes/articles/$slug'
@@ -37,6 +38,11 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectRoute = ProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutIndexRoute = AboutIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/about': typeof AboutIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRouteWithChildren
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
+  '/project': typeof ProjectRoute
   '/about/$slug': typeof AboutSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
   '/about/': typeof AboutIndexRoute
@@ -87,18 +96,26 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/events'
+    | '/project'
     | '/about/$slug'
     | '/articles/$slug'
     | '/about/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/contact' | '/events' | '/about/$slug' | '/articles/$slug' | '/about'
+    | '/'
+    | '/contact'
+    | '/events'
+    | '/project'
+    | '/about/$slug'
+    | '/articles/$slug'
+    | '/about'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/events'
+    | '/project'
     | '/about/$slug'
     | '/articles/$slug'
     | '/about/'
@@ -109,6 +126,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRouteWithChildren
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
+  ProjectRoute: typeof ProjectRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
 }
 
@@ -140,6 +158,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/project': {
+      id: '/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof ProjectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about/': {
@@ -183,6 +208,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRouteWithChildren,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
+  ProjectRoute: ProjectRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -46,13 +46,15 @@ function ArticlePage() {
       </Link>
 
       <header className="relative mt-8 overflow-hidden rounded-[32px] bg-midnight">
-        <img
-          src={article.image}
-          alt=""
-          aria-hidden
-          fetchPriority="high"
-          className="h-[420px] w-full object-cover sm:h-[520px] xl:h-[620px]"
-        />
+        {article.image && (
+          <img
+            src={article.image}
+            alt=""
+            aria-hidden
+            fetchPriority="high"
+            className="h-[420px] w-full object-cover sm:h-[520px] xl:h-[620px]"
+          />
+        )}
         <div
           aria-hidden
           className="absolute inset-0 bg-[linear-gradient(180deg,rgba(4,13,33,0.35)_0%,rgba(4,13,33,0.15)_35%,rgba(4,13,33,0.82)_72%,rgba(4,13,33,0.98)_100%)]"
