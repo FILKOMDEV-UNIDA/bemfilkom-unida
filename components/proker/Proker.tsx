@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
 import type { Division, Program } from '../../data/about'
 import { MemberCard } from '../MemberCard'
-import { ChevronRightIcon } from '../icons'
+import { ArrowRightIcon, ChevronRightIcon } from '../icons'
 
 const wrapClass = 'mx-auto w-[min(1320px,100%-3rem)]'
 const trackClass =
@@ -157,8 +158,15 @@ export function Proker({ division }: { division: Division }) {
   return (
     <>
       <section className={`${wrapClass} pt-16 sm:pt-24 lg:pt-[160px] xl:pt-[297px]`}>
+        <Link
+          to="/about"
+          className="inline-flex min-h-11 items-center gap-2 text-sm text-silver transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+        >
+          <ArrowRightIcon className="size-4 -scale-x-100" />
+          Back to About
+        </Link>
         <h1
-          className={`${trimText} font-display text-[clamp(2.75rem,10vw,3.5rem)] leading-[1.1] font-semibold tracking-[0.02em] text-white sm:text-7xl xl:text-[90px]`}
+          className={`${trimText} mt-6 font-display text-[clamp(2.75rem,10vw,3.5rem)] leading-[1.1] font-semibold tracking-[0.02em] text-white sm:text-7xl xl:text-[90px]`}
         >
           {lines.map((line, index) => (
             <span key={line} className={index === lines.length - 1 ? 'text-[#1a7a9e]' : undefined}>

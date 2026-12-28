@@ -23,6 +23,8 @@ export function News() {
                   src={item.image}
                   alt=""
                   aria-hidden
+                  loading="lazy"
+                  decoding="async"
                   className="h-[150px] w-[177px] rounded-[24px] object-cover"
                 />
               </div>

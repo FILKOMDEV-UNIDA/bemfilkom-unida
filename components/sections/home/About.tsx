@@ -96,6 +96,8 @@ export function About() {
           <img
             src={about.photo}
             alt="Mahasiswa BEM FILKOM UNIDA"
+            loading="lazy"
+            decoding="async"
             className="absolute inset-px h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-[29px] object-cover"
           />
           <div

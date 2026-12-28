@@ -26,21 +26,12 @@ describe('formatEventDate', () => {
 })
 
 describe('formatEventCardDate', () => {
-  test('keeps a two-digit day and stacks the month into lines', () => {
-    expect(formatEventCardDate('2026-12-10')).toEqual({
-      day: '10',
-      monthLines: ['des', 'em', 'ber'],
-    })
-    expect(formatEventCardDate('2027-03-19')).toEqual({
-      day: '19',
-      monthLines: ['ma', 'ret'],
-    })
+  test('keeps a two-digit day and abbreviates the month on one line', () => {
+    expect(formatEventCardDate('2026-12-10')).toEqual({ day: '10', month: 'DES' })
+    expect(formatEventCardDate('2027-03-19')).toEqual({ day: '19', month: 'MAR' })
   })
 
   test('falls back for invalid input', () => {
-    expect(formatEventCardDate('not-a-date')).toEqual({
-      day: '--',
-      monthLines: ['---'],
-    })
+    expect(formatEventCardDate('not-a-date')).toEqual({ day: '--', month: '---' })
   })
 })

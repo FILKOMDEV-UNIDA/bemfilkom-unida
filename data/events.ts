@@ -68,7 +68,7 @@ const eventMeta: Record<string, { date: string; code: string; image: string }> =
   Akademika: {
     date: '2026-09-01',
     code: 'PRG-HR-04',
-    image: '/events/pengamatan-bintang.webp',
+    image: '/images/home/opening-akademika.webp',
   },
   'Dokumentasi Kegiatan BEM': {
     date: '2026-09-05',
@@ -182,6 +182,10 @@ export const events: Event[] = sections.flatMap((division) => {
     }
   })
 })
+
+export function getEventByCode(code: string) {
+  return events.find((event) => event.code === code)
+}
 
 export function getEventsByStatus(status: EventStatus, list: Event[] = events) {
   return list

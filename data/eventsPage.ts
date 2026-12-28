@@ -8,22 +8,25 @@ export const eventsPageCopy = {
     title: 'Events',
     description: 'Cek jadwal kegiatan, workshop, sampai proker terbaru BEM FILKOM di sini.',
   },
-  upcoming: {
-    title: 'Event Sedang Berjalan',
+  featured: {
+    title: 'Sedang Berjalan',
+    open: 'Lihat detail acara ini',
   },
-  planned: {
-    titleLead: 'Event yang',
-    titleAccent: 'akan kami jalankan.',
+  agenda: {
+    title: 'Agenda kegiatan',
+  },
+  archive: {
+    title: 'Arsip kegiatan',
+  },
+  filters: {
+    statusLabel: 'Filter status acara',
+    categoryLabel: 'Filter kategori acara',
+    all: 'Semua',
+    allCategory: 'Semua kategori',
   },
   card: {
-    openDetail: (title: string) => `Lihat detail ${title}`,
-  },
-  detail: {
-    close: 'Tutup detail acara',
-    time: 'Waktu',
-    target: 'Sasaran',
-    category: 'Kategori',
-    code: 'Kode',
+    readLabel: 'Baca artikel',
+    readArticle: (title: string) => `Baca artikel ${title}`,
   },
   empty: {
     title: 'Belum ada acara',

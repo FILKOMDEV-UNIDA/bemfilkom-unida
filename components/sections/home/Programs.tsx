@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router'
+import { getReportSlug } from '../../../data/articles'
 import { programs } from '../../../data/home'
 
 export function Programs() {
@@ -31,9 +33,12 @@ export function Programs() {
                 <br aria-hidden />
                 <span className="text-ocean">Programs.</span>
               </p>
-              <p className="w-full text-[20px] leading-[1.23] tracking-[0.52px] md:text-[26px] xl:w-[454px] xl:shrink-0">
-                {programs.intro}
-              </p>
+              <div className="flex w-full flex-col gap-3 xl:w-[454px] xl:shrink-0">
+                <p className="text-[20px] leading-[1.23] tracking-[0.52px] md:text-[26px]">
+                  {programs.intro}
+                </p>
+                <p className="text-sm text-silver">{programs.subcopy}</p>
+              </div>
             </div>
 
             <div className="relative -mx-6 overflow-hidden md:-mx-12 xl:-ml-[45px] xl:mr-[169px]">
@@ -49,14 +54,20 @@ export function Programs() {
 
               <div className="program-track flex w-max gap-8">
                 {[...programs.items, ...programs.items].map((program, index) => (
-                  <div
+                  <Link
                     key={index}
+                    to="/articles/$slug"
+                    params={{ slug: getReportSlug(program.title ?? '') }}
+                    tabIndex={index >= total ? -1 : undefined}
                     aria-hidden={index >= total || undefined}
-                    className="group relative h-[420px] w-[300px] shrink-0 overflow-clip rounded-[18px] md:h-[588px] md:w-[460px]"
+                    aria-label={program.title ? `Baca laporan ${program.title}` : undefined}
+                    className="group relative h-[420px] w-[300px] shrink-0 overflow-clip rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua md:h-[588px] md:w-[460px]"
                   >
                     <img
                       src={program.image}
                       alt={program.title ?? 'Program BEM FILKOM'}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-px h-[calc(100%-2px)] w-[calc(100%-2px)] rounded-[17px] object-cover"
                     />
                     {program.title && (
@@ -74,7 +85,7 @@ export function Programs() {
                         </div>
                       </div>
                     )}
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

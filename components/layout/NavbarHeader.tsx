@@ -41,7 +41,10 @@ export function NavLinks({ links = nav }: { links?: NavItem[] }) {
         '[data-active="true"]'
       )
 
-      if (!activeLink) return
+      if (!activeLink) {
+        setIsReady(false)
+        return
+      }
 
       const containerRect = container.getBoundingClientRect()
       const activeRect = activeLink.getBoundingClientRect()

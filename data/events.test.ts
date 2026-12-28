@@ -5,6 +5,7 @@ import {
   eventStatusLabels,
   events,
   getCompletedEvents,
+  getEventByCode,
   getEventsByStatus,
   getPlannedEvents,
   getUpcomingEvents,
@@ -73,5 +74,10 @@ describe('events', () => {
   test('events can be looked up by title', () => {
     expect(events.find((event) => event.title === 'LDKM')?.code).toBe('PRG-BPH-02')
     expect(events.find((event) => event.title === 'Missing Event')).toBeUndefined()
+  })
+
+  test('events can be looked up by code', () => {
+    expect(getEventByCode('PRG-BPH-02')?.title).toBe('LDKM')
+    expect(getEventByCode('PRG-UNKNOWN')).toBeUndefined()
   })
 })
