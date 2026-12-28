@@ -31,7 +31,7 @@ export function Programs() {
                 <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-5xl md:text-7xl xl:text-[96px]">
                 Our -
                 <br aria-hidden />
-                <span className="text-ocean">Programs.</span>
+                <span className="text-aqua">Programs.</span>
               </p>
               <div className="flex w-full flex-col gap-3 xl:w-[454px] xl:shrink-0">
                 <p className="text-[20px] leading-[1.23] tracking-[0.52px] md:text-[26px]">

@@ -27,7 +27,7 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
         <div className="flex flex-col gap-10 sm:gap-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
           <div className="w-full max-w-[408px]">
             <div className="flex items-center gap-3 sm:gap-4">
-              <img src="/logo-bem.webp" alt="BEM FILKOM UNIDA" className="h-16 w-auto sm:h-[88px]" />
+              <img src="/logo-bem.webp" alt="BEM FILKOM UNIDA" width={192} height={231} className="h-16 w-auto sm:h-[88px]" />
               <div className="flex flex-col gap-2 text-base font-bold leading-normal sm:gap-4 sm:text-xl">
                 <p>BEM Fakultas Ilmu Komputer</p>
                 <p>Universitas Djuanda</p>
@@ -35,7 +35,7 @@ export function Footer({ links = nav }: { links?: NavItem[] }) {
             </div>
             <div className="mt-8 flex flex-col gap-7 sm:mt-[34px] sm:gap-[34px]">
               <p className="font-display text-[32px] font-semibold leading-[1.1] tracking-[1px] sm:text-[40px] lg:text-[50px]">
-                Social media<span className="text-ocean">.</span>
+                Social media<span className="text-aqua">.</span>
               </p>
               <ul className="flex flex-wrap items-center gap-5 text-fog">
                 {socialLinks.map((link) => {

@@ -39,11 +39,11 @@ export const hero = {
 }
 
 export const focusAreas: Array<{ label: string; icon?: string }> = [
-  { label: 'LDKM FILKOM', icon: '/images/home/ldkm.png' },
-  { label: 'KPU FILKOM', icon: '/images/home/kpu.webp' },
-  { label: 'Absendulu', icon: '/images/home/Absendulu.webp' },
-  { label: 'Akademika', icon: '/images/home/akademika.png' },
-  { label: 'Menfess FILKOM', icon: '/images/home/menfess&songfess.png' },
+  { label: 'LDKM FILKOM', icon: '/images/home/icons/ldkm.webp' },
+  { label: 'KPU FILKOM', icon: '/images/home/icons/kpu.webp' },
+  { label: 'Absendulu', icon: '/images/home/icons/absendulu.webp' },
+  { label: 'Akademika', icon: '/images/home/icons/akademika.webp' },
+  { label: 'Menfess FILKOM', icon: '/images/home/icons/menfess-songfess.webp' },
 ]
 
 export const about = {

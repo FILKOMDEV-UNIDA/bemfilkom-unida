@@ -28,7 +28,7 @@ function SectionTitle({
           {index > 0 && <br />}
           {accentInitials ? (
             <>
-              <span className="text-ocean">{line.charAt(0)}</span>
+              <span className="text-aqua">{line.charAt(0)}</span>
               {line.slice(1)}
             </>
           ) : (
