@@ -186,6 +186,8 @@ export function NavbarHeader({
           <img
             src="/logo-bem.webp"
             alt="BEM FILKOM UNIDA"
+            width={192}
+            height={231}
             className="h-12 w-auto"
           />
 
@@ -212,6 +214,8 @@ export function NavbarHeader({
             <img
               src="/logo-bem.webp"
               alt="BEM FILKOM UNIDA"
+              width={192}
+              height={231}
               className="h-12 w-auto"
             />
           </Link>

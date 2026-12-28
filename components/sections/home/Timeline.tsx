@@ -52,7 +52,7 @@ export function Timeline() {
         <p className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-5xl md:text-7xl xl:text-[96px]">
           time-line
           <br />
-          <span className="text-ocean">Programs.</span>
+          <span className="text-aqua">Programs.</span>
         </p>
         <div className="mt-10 flex flex-col gap-3 xl:mt-[35px] xl:flex-row">
           <div className="rounded-[18px] bg-night p-2 sm:p-6 md:p-12 xl:w-[738px] xl:shrink-0 xl:px-16 xl:py-14">
@@ -84,7 +84,7 @@ export function Timeline() {
             </div>
             <div className="mt-12 grid grid-cols-7">
               {weekdays.map((day) => (
-                <p key={day} className="text-center text-sm font-semibold text-neutral-500">
+                <p key={day} className="text-center text-sm font-semibold text-silver">
                   {day}
                 </p>
               ))}
@@ -172,7 +172,7 @@ export function Timeline() {
                 </div>
                 <Link
                   to="/events"
-                  className="flex items-center justify-end gap-2 text-xl text-neutral-500 transition-colors hover:text-white"
+                  className="flex items-center justify-end gap-2 text-xl text-silver transition-colors hover:text-white"
                 >
                   {panelEvent.linkLabel}
                   <img src="/images/home/tl-arrow.svg" alt="" aria-hidden className="h-6 w-6" />

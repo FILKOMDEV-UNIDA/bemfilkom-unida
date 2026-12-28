@@ -5,7 +5,7 @@ import * as THREE from 'three'
 import { useAnimationFrame, useReducedMotion } from 'motion/react'
 import { cn } from '@/lib/utils'
 
-const SIM_HZ = 120
+const SIM_HZ = 30
 const STEP = 1 / SIM_HZ
 const BRUSH_RADIUS = 1.1
 const PUSH_PER_CELL = 0.16
@@ -365,7 +365,7 @@ export function BackgroundCubesGrid({
   amplitude = 0.7,
   speed = 7,
   damping = 0.08,
-  idleRipples = true,
+  idleRipples = false,
   idleDelay = 1.5,
   glowColor = '#a8a29e',
   glow = 0.5,

@@ -81,7 +81,7 @@ export function About() {
       <div className="flex flex-col gap-12 xl:flex-row xl:items-stretch">
         <div className="xl:w-[760px]">
           <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-[0.02em] sm:text-[44px] md:text-6xl">
-            Badan Eksekutif Mahasiswa <span className="text-ocean">FILKOM.</span>
+            Badan Eksekutif Mahasiswa <span className="text-aqua">FILKOM.</span>
           </h2>
           <p className="mt-[30px] text-[20px] leading-[1.23] tracking-[0.52px] text-fog md:text-[26px]">
             {about.intro}
