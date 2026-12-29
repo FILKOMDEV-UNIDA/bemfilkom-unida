@@ -131,7 +131,7 @@ function getThemeTransitionClipPaths(
 
 export const AnimatedThemeToggler = ({
   className,
-  duration = 400,
+  duration = 620,
   variant,
   fromCenter = false,
   theme,
@@ -155,7 +155,7 @@ export const AnimatedThemeToggler = ({
     return () => {
       cancelAnim()
       const root = document.documentElement
-      if (root.dataset.magicuiThemeVt !== 'active') return
+      if (!root.dataset.magicuiThemeVt) return
       delete root.dataset.magicuiThemeVt
       root.style.removeProperty('--magicui-theme-toggle-vt-duration')
       root.style.removeProperty('--magicui-theme-vt-clip-from')
@@ -185,7 +185,7 @@ export const AnimatedThemeToggler = ({
     if (
       !button ||
       isTransitioningRef.current ||
-      document.documentElement.dataset.magicuiThemeVt === 'active'
+      document.documentElement.dataset.magicuiThemeVt
     )
       return
 
@@ -219,8 +219,27 @@ export const AnimatedThemeToggler = ({
       }
     }
 
-    if (typeof document.startViewTransition !== 'function') {
+    if (
+      typeof document.startViewTransition !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       applyTheme()
+      return
+    }
+
+    const root = document.documentElement
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      root.dataset.magicuiThemeVt = 'fade'
+      isTransitioningRef.current = true
+      const transition = document.startViewTransition(() => {
+        flushSync(applyTheme)
+      })
+      transition?.finished
+        .finally(() => {
+          isTransitioningRef.current = false
+          delete root.dataset.magicuiThemeVt
+        })
+        .catch(() => {})
       return
     }
 
@@ -233,7 +252,6 @@ export const AnimatedThemeToggler = ({
       viewportHeight,
     )
 
-    const root = document.documentElement
     root.dataset.magicuiThemeVt = 'active'
     root.style.setProperty('--magicui-theme-toggle-vt-duration', `${duration}ms`)
     root.style.setProperty('--magicui-theme-vt-clip-from', clipPath[0])
@@ -265,7 +283,8 @@ export const AnimatedThemeToggler = ({
             },
             {
               duration,
-              easing: shape === 'star' ? 'linear' : 'ease-in-out',
+              delay: 90,
+              easing: shape === 'star' ? 'linear' : 'cubic-bezier(0.65, 0, 0.35, 1)',
               fill: 'forwards',
               pseudoElement: '::view-transition-new(root)',
             },

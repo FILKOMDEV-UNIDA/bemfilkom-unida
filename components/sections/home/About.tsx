@@ -45,14 +45,17 @@ function CountUp({ value, duration = 1800 }: { value: string; duration?: number 
   )
 }
 
-function StatCard({ stat }: { stat: HomeStat }) {
+function StatCard({ stat, index }: { stat: HomeStat; index: number }) {
   return (
-    <div className="group relative overflow-clip rounded-[20px] bg-deep px-[25px] py-8 transition duration-300 group-hover:[box-shadow:0_10px_36px_#0891b247] dark:group-hover:bg-midnight">
+    <div
+      style={{ ['--i' as string]: index }}
+      className="stat-stack group relative overflow-clip rounded-[20px] bg-deep px-[25px] py-8 transition-colors duration-300 dark:bg-midnight sm:dark:group-hover:bg-deep"
+    >
       <img
         src="/images/home/stat-ellipse.svg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute -left-[15px] top-12 h-[142px] w-[342px] max-w-none translate-y-16 opacity-0 transition-all duration-700 ease-out group-hover:translate-y-0 group-hover:opacity-100"
+        className="pointer-events-none absolute -left-[15px] top-12 h-[142px] w-[342px] max-w-none translate-y-0 opacity-100 transition-all duration-700 ease-out sm:translate-y-16 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100"
       />
       <div className="relative flex flex-col gap-4">
         <div className="flex items-center justify-between">
@@ -86,9 +89,9 @@ export function About() {
           <p className="mt-[30px] text-[20px] leading-[1.23] tracking-[0.52px] text-fog md:text-[26px]">
             {about.intro}
           </p>
-          <div className="mt-[38px] grid max-w-[648px] gap-6 sm:grid-cols-2">
-            {stats.map((stat) => (
-              <StatCard key={stat.label} stat={stat} />
+          <div className="mt-[38px] flex max-w-[648px] flex-col gap-4 sm:grid sm:grid-cols-2 sm:gap-6">
+            {stats.map((stat, index) => (
+              <StatCard key={stat.label} stat={stat} index={index} />
             ))}
           </div>
         </div>

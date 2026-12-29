@@ -34,7 +34,7 @@ export function VisionMission() {
           </p>
           <div className="flex flex-col gap-10">
             {visionMission.missions.map((mission) => (
-              <div key={mission.number} className="flex gap-[22px]">
+              <div key={mission.number} className="mission-reveal flex gap-[22px]">
                 <p className="font-display text-[40px] font-semibold leading-[1.1] tracking-[0.02em]">
                   {mission.number}
                 </p>
