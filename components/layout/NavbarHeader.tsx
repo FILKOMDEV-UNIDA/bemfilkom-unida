@@ -89,8 +89,6 @@ export function NavLinks({ links = nav }: { links?: NavItem[] }) {
         />
       )}
 
-
-
       {links.map((link) => (
         <Link
           key={link.to}
@@ -155,6 +153,15 @@ export function NavbarHeader({
   }
 
   useEffect(() => {
+    if (!isMobileMenuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isMobileMenuOpen])
+
+  useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10)
     }
@@ -171,7 +178,7 @@ export function NavbarHeader({
   }, [])
 
   return (
-    <Navbar className="top-0">
+    <Navbar>
       <NavBody
         className={`relative isolate transition-colors duration-300 ${isScrolled
           ? 'bg-night/60 backdrop-blur-md'
@@ -203,25 +210,20 @@ export function NavbarHeader({
         <AnimatedThemeToggler className="relative z-20 flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua" />
       </NavBody>
 
-      <MobileNav
-        className={`transition-colors duration-300 ${isScrolled
-          ? 'bg-night/60 backdrop-blur-md'
-          : 'bg-transparent'
-          }`}
-      >
+      <MobileNav className="border-b border-white/10 bg-night/90 backdrop-blur-md">
         <MobileNavHeader className="[&_svg]:text-white">
-          <Link to="/" onClick={handleLogoClick} className="flex items-center gap-3 px-2 py-1">
+          <Link to="/" onClick={handleLogoClick} className="flex items-center gap-3 px-1 py-1">
             <img
               src="/logo-bem.webp"
               alt="BEM FILKOM UNIDA"
               width={192}
               height={231}
-              className="h-12 w-auto"
+              className="h-10 w-auto"
             />
           </Link>
 
           <div className="flex items-center gap-2">
-            <AnimatedThemeToggler className="flex size-10 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua" />
+            <AnimatedThemeToggler className="flex size-11 items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua" />
             <MobileNavToggle
               isOpen={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -229,23 +231,20 @@ export function NavbarHeader({
           </div>
         </MobileNavHeader>
 
-        <MobileNavMenu
-          isOpen={isMobileMenuOpen}
-          onClose={() => setIsMobileMenuOpen(false)}
-          className="bg-night"
-        >
+        <MobileNavMenu isOpen={isMobileMenuOpen}>
           {links.map((link) => (
             <Link
               key={link.to}
               to={link.to}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="relative w-full rounded-full px-4 py-2 text-base font-medium text-neutral-300"
-              activeProps={{
-                className: 'bg-white !text-night',
-              }}
+              className="flex min-h-11 w-full items-center rounded-full px-4 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
               activeOptions={{ exact: link.to === '/' }}
             >
-              {link.label}
+              {({ isActive }) => (
+                <span className={isActive ? 'font-semibold text-aqua' : 'font-medium text-silver hover:text-white'}>
+                  {link.label}
+                </span>
+              )}
             </Link>
           ))}
         </MobileNavMenu>
