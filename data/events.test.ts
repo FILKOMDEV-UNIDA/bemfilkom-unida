@@ -11,10 +11,10 @@ import {
 
 describe('events', () => {
   test('holds every program kerja as an event', () => {
-    expect(events.length).toBe(21)
+    expect(events.length).toBe(24)
     expect(getUpcomingEvents().length).toBe(1)
     expect(getPlannedEvents().length).toBe(19)
-    expect(getCompletedEvents().length).toBe(1)
+    expect(getCompletedEvents().length).toBe(4)
   })
 
   test('codes are unique', () => {

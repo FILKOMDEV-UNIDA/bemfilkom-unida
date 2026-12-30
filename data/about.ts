@@ -90,6 +90,22 @@ export const BPH: Division = {
       time: 'Semester Genap 2026/2027',
       status: 'Belum Dimulai',
     },
+    {
+      title: 'PKKMB FILKOM 2026',
+      description:
+        'Pengenalan kehidupan kampus bagi mahasiswa baru FILKOM untuk membangun kebersamaan, solidaritas, dan adaptasi di lingkungan universitas.',
+      target: 'Mahasiswa Baru FILKOM Angkatan 2026',
+      time: 'September 2026',
+      status: 'Selesai',
+    },
+    {
+      title: 'Milad FILKOM Ke-5',
+      description:
+        'Perayaan ulang tahun Fakultas Ilmu Komputer ke-5 sebagai wadah kebersamaan dan apresiasi bagi seluruh warga FILKOM.',
+      target: 'Seluruh warga FILKOM',
+      time: '23 September 2026',
+      status: 'Selesai',
+    },
   ],
 }
 
@@ -221,6 +237,14 @@ export const DIVISIONS: Division[] = [
         target: 'Mahasiswa FILKOM',
         time: 'Menyesuaikan kebutuhan dan ketersediaan konten',
         status: 'Belum Dimulai',
+      },
+      {
+        title: 'UMKM Go Visual',
+        description:
+          'Kolaborasi pengembangan identitas visual dan promosi bersama pelaku UMKM untuk mendukung pertumbuhan usaha lokal.',
+        target: 'Mahasiswa FILKOM dan pelaku UMKM',
+        time: '7–14 Desember 2026',
+        status: 'Selesai',
       },
     ],
   },

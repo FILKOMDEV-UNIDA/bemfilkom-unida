@@ -99,7 +99,7 @@ function ArticlePage() {
               ) : (
                 <p
                   key={block}
-                  className="text-base leading-[1.75] text-silver sm:text-lg"
+                  className="text-justify text-base leading-[1.75] text-silver sm:text-lg"
                 >
                   {block}
                 </p>
