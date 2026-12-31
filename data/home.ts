@@ -44,6 +44,7 @@ export const focusAreas: Array<{ label: string; icon?: string }> = [
   { label: 'Absendulu', icon: '/images/home/icons/absendulu.webp' },
   { label: 'Akademika', icon: '/images/home/icons/akademika.webp' },
   { label: 'Menfess FILKOM', icon: '/images/home/icons/menfess-songfess.webp' },
+  { label: 'FILKOM UNIDA', icon: '/images/home/icons/filkom-unida.webp'},
 ]
 
 export const about = {
